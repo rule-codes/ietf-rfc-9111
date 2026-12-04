@@ -3,6 +3,9 @@
     import Cursor
 
     enum Scanning {
+    }
+
+    extension Scanning {
 
         static func take<Input: Cursor.`Protocol`<Byte, Never>>(
             _ input: inout Input,
