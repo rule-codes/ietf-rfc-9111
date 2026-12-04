@@ -1,0 +1,35 @@
+public import RFC_9110
+
+extension IETF.RFC.`9110`.Cache.ReuseConditions {
+
+    public enum Decision: Sendable, Equatable {
+
+        case canReuse(fresh: Bool)
+
+        case canReuseStaleWhileRevalidating
+
+        case mustValidate(reason: Reason)
+    }
+}
+
+extension IETF.RFC.`9110`.Cache.ReuseConditions.Decision {
+    public var allowsReuse: Bool {
+        switch self {
+        case .canReuse, .canReuseStaleWhileRevalidating:
+            return true
+
+        case .mustValidate:
+            return false
+        }
+    }
+
+    public var requiresValidation: Bool {
+        switch self {
+        case .mustValidate, .canReuseStaleWhileRevalidating:
+            return true
+
+        case .canReuse:
+            return false
+        }
+    }
+}

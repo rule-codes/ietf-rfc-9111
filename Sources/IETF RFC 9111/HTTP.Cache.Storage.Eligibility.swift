@@ -11,8 +11,8 @@ extension IETF.RFC.`9110`.Cache.Storage.Eligibility {
         method: IETF.RFC.`9110`.Method,
         status: IETF.RFC.`9110`.Status,
         control: IETF.RFC.`9110`.Cache.Control?,
-        isAuthorized: Bool = false,
-        hasExpires: Bool = false,
+        authorization: Presence = .absent,
+        expires: Presence = .absent,
         cache: IETF.RFC.`9110`.Cache.Kind = .shared
     ) -> Result {
 
@@ -34,13 +34,13 @@ extension IETF.RFC.`9110`.Cache.Storage.Eligibility {
             }
         }
 
-        if cache == .shared && isAuthorized {
+        if cache == .shared && authorization == .present {
             guard Self.permitsSharing(control) else {
                 return .ineligible(reason: .authorizedRequestWithoutSharingPermission)
             }
         }
 
-        guard Self.isCacheable(control: control, hasExpires: hasExpires, status: status) else {
+        guard Self.isCacheable(control: control, expires: expires, status: status) else {
             return .ineligible(reason: .noCacheabilityIndicator)
         }
 
@@ -67,7 +67,7 @@ extension IETF.RFC.`9110`.Cache.Storage.Eligibility {
 
     private static func isCacheable(
         control: IETF.RFC.`9110`.Cache.Control?,
-        hasExpires: Bool,
+        expires: Presence,
         status: IETF.RFC.`9110`.Status
     ) -> Bool {
 
@@ -79,7 +79,7 @@ extension IETF.RFC.`9110`.Cache.Storage.Eligibility {
             }
         }
 
-        if hasExpires {
+        if expires == .present {
             return true
         }
 
@@ -95,27 +95,31 @@ extension IETF.RFC.`9110`.Cache.Storage.Eligibility {
             return false
         }
     }
-
-    public enum Result: Equatable {
-        case eligible
-        case ineligible(reason: Reason)
-    }
-
-    public enum Reason: Equatable {
-        case methodNotUnderstood(IETF.RFC.`9110`.Method)
-        case statusNotFinal(IETF.RFC.`9110`.Status)
-        case noStoreDirective
-        case privateDirectiveInSharedCache
-        case authorizedRequestWithoutSharingPermission
-        case noCacheabilityIndicator
-    }
 }
 
-extension IETF.RFC.`9110`.Cache.Storage.Eligibility.Result {
-    public var isEligible: Bool {
-        if case .eligible = self {
-            return true
-        }
-        return false
+extension IETF.RFC.`9110`.Cache.Storage.Eligibility {
+
+    @available(
+        *,
+        deprecated,
+        message:
+            "rewrite: IETF.RFC.`9110`.Cache.Storage.Eligibility.isStorable(method: $0, status: $1, control: $2, authorization: $3 ? .present : .absent, expires: $4 ? .present : .absent, cache: $5)"
+    )
+    public static func isStorable(
+        method: IETF.RFC.`9110`.Method,
+        status: IETF.RFC.`9110`.Status,
+        control: IETF.RFC.`9110`.Cache.Control?,
+        isAuthorized: Bool,
+        hasExpires: Bool,
+        cache: IETF.RFC.`9110`.Cache.Kind
+    ) -> Result {
+        Self.isStorable(
+            method: method,
+            status: status,
+            control: control,
+            authorization: isAuthorized ? .present : .absent,
+            expires: hasExpires ? .present : .absent,
+            cache: cache
+        )
     }
 }

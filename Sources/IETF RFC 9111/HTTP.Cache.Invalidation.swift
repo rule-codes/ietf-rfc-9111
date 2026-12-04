@@ -77,23 +77,4 @@ extension IETF.RFC.`9110`.Cache.Invalidation {
 
         return scheme?.defaultPort ?? 80
     }
-
-    public enum Target: Equatable {
-
-        case requestTarget(IETF.RFC.`9110`.Target)
-
-        case location(IETF.RFC.`3986`.URI)
-
-        case contentLocation(IETF.RFC.`3986`.URI)
-    }
-}
-
-extension IETF.RFC.`9110`.Cache.Invalidation.Target {
-
-    public var isMandatory: Bool {
-        if case .requestTarget = self {
-            return true
-        }
-        return false
-    }
 }

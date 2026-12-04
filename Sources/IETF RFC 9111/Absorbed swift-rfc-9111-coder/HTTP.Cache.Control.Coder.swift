@@ -13,29 +13,32 @@
             Buffer: RangeReplaceableCollection<Byte>
         >: Coding {
 
-            public typealias Output = IETF.RFC.`9110`.Cache.Control
-
-            public typealias Failure = Never
-
             public init() {}
-
-            public borrowing func parse(_ input: inout Input) -> IETF.RFC.`9110`.Cache.Control {
-                IETF.RFC.`9110`.Cache.Control(
-                    directives: IETF.RFC.`9110`.Field.Value.directives(
-                        in: Scanning.text(Scanning.line(&input))
-                    )
-                )
-            }
-
-            public borrowing func serialize(
-                _ output: IETF.RFC.`9110`.Cache.Control,
-                into buffer: inout Buffer
-            ) {
-                buffer.append(contentsOf: Scanning.bytes(output.directives.joined(separator: ", ")))
-            }
         }
 
         public static var coder: Coder<ArraySlice<Byte>, [Byte]> { .init() }
+    }
+
+    extension IETF.RFC.`9110`.Cache.Control.Coder {
+
+        public typealias Output = IETF.RFC.`9110`.Cache.Control
+
+        public typealias Failure = Never
+
+        public borrowing func parse(_ input: inout Input) -> IETF.RFC.`9110`.Cache.Control {
+            IETF.RFC.`9110`.Cache.Control(
+                directives: IETF.RFC.`9110`.Field.Value.directives(
+                    in: Scanning.text(Scanning.line(&input))
+                )
+            )
+        }
+
+        public borrowing func serialize(
+            _ output: IETF.RFC.`9110`.Cache.Control,
+            into buffer: inout Buffer
+        ) {
+            buffer.append(contentsOf: Scanning.bytes(output.directives.joined(separator: ", ")))
+        }
     }
 
     extension IETF.RFC.`9110`.Cache.Control {

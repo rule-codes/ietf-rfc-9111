@@ -13,8 +13,8 @@ let package = Package(
     ],
     products: [
         .library(
-            name: "RFC 9111",
-            targets: ["RFC 9111"]
+            name: "IETF RFC 9111",
+            targets: ["IETF RFC 9111"]
         )
     ],
     traits: [
@@ -77,7 +77,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "RFC 9111",
+            name: "IETF RFC 9111",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "RFC 3986", package: "ietf-rfc-3986"),
@@ -92,9 +92,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "RFC 9111 Tests",
+            name: "IETF RFC 9111 Tests",
             dependencies: [
-                .target(name: "RFC 9111"),
+                .target(name: "IETF RFC 9111"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "RFC 5322", package: "ietf-rfc-5322"),

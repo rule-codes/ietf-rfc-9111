@@ -4,7 +4,7 @@
     import Cursor
     import RFC_5322
     import RFC_9110
-    import RFC_9111
+    import IETF_RFC_9111
     import Testing
 
     @Suite

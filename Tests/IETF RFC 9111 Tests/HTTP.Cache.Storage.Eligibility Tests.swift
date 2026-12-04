@@ -1,5 +1,5 @@
+import IETF_RFC_9111
 import RFC_9110
-import RFC_9111
 import Testing
 
 @Suite
@@ -76,7 +76,7 @@ struct `HTTP.Cache.Storage.Eligibility Tests` {
                 method: .get,
                 status: 200,
                 control: nil,
-                isAuthorized: true,
+                authorization: .present,
                 cache: .shared
             ) == .ineligible(reason: .authorizedRequestWithoutSharingPermission)
         )
@@ -100,7 +100,7 @@ struct `HTTP.Cache.Storage.Eligibility Tests` {
                 method: .get,
                 status: 418,
                 control: nil,
-                hasExpires: true
+                expires: .present
             ) == .eligible
         )
     }
