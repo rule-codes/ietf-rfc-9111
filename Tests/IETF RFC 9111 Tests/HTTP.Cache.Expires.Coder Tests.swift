@@ -2,8 +2,8 @@
     import Byte
     import Coder
     import Cursor
-    import RFC_5322
-    import RFC_9110
+    import IETF_RFC_5322
+    import IETF_RFC_9110
     import IETF_RFC_9111
     import Testing
 
@@ -12,7 +12,7 @@
 
         @Test
         func `An expiration round-trips through IMF-fixdate`() throws {
-            let expires = HTTP.Cache.Expires(date: HTTP.Date(secondsSinceEpoch: 784_111_777))
+            let expires = HTTP.Cache.Expires(date: IETF.RFC.`5322`.DateTime(secondsSinceEpoch: 784_111_777))
 
             var bytes: [Byte] = []
             try HTTP.Cache.Expires.coder.serialize(expires, into: &bytes)

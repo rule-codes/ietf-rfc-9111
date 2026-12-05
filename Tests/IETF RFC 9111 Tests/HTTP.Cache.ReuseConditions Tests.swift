@@ -1,5 +1,5 @@
 import IETF_RFC_9111
-import RFC_9110
+import IETF_RFC_9110
 import Testing
 
 @Suite

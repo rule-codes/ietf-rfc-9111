@@ -3,8 +3,8 @@
     public import Coder
     public import Cursor
     import Parser
-    import RFC_5322
-    public import RFC_9110
+    import IETF_RFC_5322
+    public import IETF_RFC_9110
     import Serializer
 
     extension IETF.RFC.`9110`.Cache.Expires {

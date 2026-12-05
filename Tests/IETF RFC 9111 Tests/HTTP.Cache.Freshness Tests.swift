@@ -1,13 +1,13 @@
 import Cardinal
 import IETF_RFC_9111
-import RFC_5322
-import RFC_9110
+import IETF_RFC_5322
+import IETF_RFC_9110
 import Testing
 
 @Suite
 struct `HTTP.Cache.Freshness Tests` {
 
-    static let date = HTTP.Date(secondsSinceEpoch: 1_445_412_480)
+    static let date = IETF.RFC.`5322`.DateTime(secondsSinceEpoch: 1_445_412_480)
 
     @Test
     func `max-age gives the freshness lifetime`() {
@@ -50,7 +50,7 @@ struct `HTTP.Cache.Freshness Tests` {
     @Test
     func `Expires is the lifetime when no directive applies`() {
         let expires = HTTP.Cache.Expires(
-            date: HTTP.Date(secondsSinceEpoch: Self.date.secondsSinceEpoch + 120)
+            date: IETF.RFC.`5322`.DateTime(secondsSinceEpoch: Self.date.secondsSinceEpoch + 120)
         )
 
         #expect(
@@ -64,7 +64,7 @@ struct `HTTP.Cache.Freshness Tests` {
 
     @Test
     func `Heuristics take a tenth of the time since last modification`() {
-        let lastModified = HTTP.Date(secondsSinceEpoch: Self.date.secondsSinceEpoch - 1000)
+        let lastModified = IETF.RFC.`5322`.DateTime(secondsSinceEpoch: Self.date.secondsSinceEpoch - 1000)
 
         #expect(
             HTTP.Cache.Freshness.lifetime(
@@ -90,8 +90,8 @@ struct `HTTP.Cache.Freshness Tests` {
 
     @Test
     func `Age adds the carried age to the time resident in the cache`() {
-        let responseTime = HTTP.Date(secondsSinceEpoch: Self.date.secondsSinceEpoch + 10)
-        let now = HTTP.Date(secondsSinceEpoch: Self.date.secondsSinceEpoch + 100)
+        let responseTime = IETF.RFC.`5322`.DateTime(secondsSinceEpoch: Self.date.secondsSinceEpoch + 10)
+        let now = IETF.RFC.`5322`.DateTime(secondsSinceEpoch: Self.date.secondsSinceEpoch + 100)
 
         #expect(
             HTTP.Cache.Freshness.age(
@@ -115,7 +115,7 @@ struct `HTTP.Cache.Freshness Tests` {
                 expires: nil,
                 carried: nil,
                 date: Self.date,
-                now: HTTP.Date(secondsSinceEpoch: Self.date.secondsSinceEpoch + 60),
+                now: IETF.RFC.`5322`.DateTime(secondsSinceEpoch: Self.date.secondsSinceEpoch + 60),
                 responseTime: Self.date
             )
         )
@@ -132,7 +132,7 @@ struct `HTTP.Cache.Freshness Tests` {
                 expires: nil,
                 date: Self.date,
                 responseTime: Self.date
-            ) == HTTP.Date(secondsSinceEpoch: Self.date.secondsSinceEpoch + 60)
+            ) == IETF.RFC.`5322`.DateTime(secondsSinceEpoch: Self.date.secondsSinceEpoch + 60)
         )
 
         #expect(
