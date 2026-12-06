@@ -1,6 +1,6 @@
 import Cardinal
-import IETF_RFC_9111
 import IETF_RFC_9110
+import IETF_RFC_9111
 import Testing
 
 @Suite
