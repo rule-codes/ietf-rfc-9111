@@ -1,6 +1,6 @@
 # ietf-rfc-9111
 
-Use this package when you build an HTTP cache, or a client that honours caching, and need the RFC 9111 decisions: whether a response may be stored, how long it stays fresh, whether a stored response may be reused, how to revalidate it, and what an unsafe request invalidates. It stores nothing itself. The types extend the `IETF.RFC.`9110`.Cache` namespace from swift-rfc-9110. Start from `IETF.RFC.`9110`.Cache.Storage.Eligibility` to decide on storing, `IETF.RFC.`9110`.Cache.Freshness` and `IETF.RFC.`9110`.Cache.ReuseConditions` to decide on reuse, and `IETF.RFC.`9110`.Cache.Validation` to revalidate. For HTTP/1.1 message framing, use swift-rfc-9112.
+Use this package when you build an HTTP cache, or a client that honours caching, and need the RFC 9111 decisions: whether a response may be stored, how long it stays fresh, whether a stored response may be reused, how to revalidate it, and what an unsafe request invalidates. It stores nothing itself. The types extend the `IETF.RFC.`9110`.Cache` namespace from ietf-rfc-9110. Start from `IETF.RFC.`9110`.Cache.Storage.Eligibility` to decide on storing, `IETF.RFC.`9110`.Cache.Freshness` and `IETF.RFC.`9110`.Cache.ReuseConditions` to decide on reuse, and `IETF.RFC.`9110`.Cache.Validation` to revalidate. For HTTP/1.1 message framing, use ietf-rfc-9112.
 
 ## Laws
 
