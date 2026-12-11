@@ -3,7 +3,7 @@ public import IETF_RFC_9110
 
 extension IETF.RFC.`9110`.Cache.Invalidation {
 
-    public enum Target: Equatable {
+    @frozen public enum Target: Equatable {
 
         case requestTarget(IETF.RFC.`9110`.Target)
 

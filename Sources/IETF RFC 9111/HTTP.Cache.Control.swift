@@ -2,7 +2,7 @@ public import IETF_RFC_9110
 
 extension IETF.RFC.`9110`.Cache {
 
-    public struct Control: Sendable, Equatable, Hashable {
+    @frozen public struct Control: Sendable, Equatable, Hashable {
 
         public var maxAge: Int?
 

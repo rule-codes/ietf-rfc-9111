@@ -2,7 +2,7 @@ public import IETF_RFC_9110
 
 extension IETF.RFC.`9110`.Cache.Storage.Eligibility {
 
-    public enum Result: Equatable {
+    @frozen public enum Result: Equatable {
         case eligible
         case ineligible(reason: Reason)
     }

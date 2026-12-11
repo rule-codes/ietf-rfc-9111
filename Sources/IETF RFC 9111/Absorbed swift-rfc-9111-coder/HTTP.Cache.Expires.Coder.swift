@@ -9,6 +9,7 @@
 
     extension IETF.RFC.`9110`.Cache.Expires {
 
+        @frozen
         public struct Coder<
             Input: Cursor.`Protocol`<Byte, Never>,
             Buffer: RangeReplaceableCollection<Byte>

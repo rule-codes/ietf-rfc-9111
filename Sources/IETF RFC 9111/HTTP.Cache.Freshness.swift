@@ -4,7 +4,7 @@ public import IETF_RFC_9110
 
 extension IETF.RFC.`9110`.Cache {
 
-    public enum Freshness {}
+    @frozen public enum Freshness {}
 }
 
 extension IETF.RFC.`9110`.Cache.Freshness {

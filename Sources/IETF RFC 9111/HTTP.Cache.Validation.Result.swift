@@ -2,7 +2,7 @@ public import IETF_RFC_9110
 
 extension IETF.RFC.`9110`.Cache.Validation {
 
-    public enum Result<Content> {
+    @frozen public enum Result<Content> {
 
         case interim(response: IETF.RFC.`9110`.Message.Response<Content>)
 

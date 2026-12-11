@@ -3,7 +3,7 @@ public import IETF_RFC_9110
 
 extension IETF.RFC.`9110`.Cache {
 
-    public struct Expires: Sendable, Equatable, Hashable {
+    @frozen public struct Expires: Sendable, Equatable, Hashable {
 
         public let date: IETF.RFC.`5322`.DateTime
 

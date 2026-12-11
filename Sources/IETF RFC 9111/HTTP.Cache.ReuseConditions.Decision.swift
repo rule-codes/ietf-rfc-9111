@@ -2,7 +2,7 @@ public import IETF_RFC_9110
 
 extension IETF.RFC.`9110`.Cache.ReuseConditions {
 
-    public enum Decision: Sendable, Equatable {
+    @frozen public enum Decision: Sendable, Equatable {
 
         case canReuse(fresh: Bool)
 

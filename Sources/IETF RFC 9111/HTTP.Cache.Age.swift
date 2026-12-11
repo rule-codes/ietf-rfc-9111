@@ -3,7 +3,7 @@ public import IETF_RFC_9110
 
 extension IETF.RFC.`9110`.Cache {
 
-    public struct Age: Sendable, Equatable, Hashable {
+    @frozen public struct Age: Sendable, Equatable, Hashable {
 
         public let seconds: Cardinal
 
