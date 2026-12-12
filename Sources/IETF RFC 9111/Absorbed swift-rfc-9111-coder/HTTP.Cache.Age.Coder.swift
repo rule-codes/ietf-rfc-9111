@@ -27,6 +27,7 @@
 
         public typealias Failure = IETF.RFC.`9110`.Cache.Age.Error
 
+        @inlinable
         public borrowing func parse(_ input: inout Input) throws(Failure) -> IETF.RFC.`9110`.Cache.Age {
             var seconds: UInt = 0
             var digits = 0
@@ -51,6 +52,7 @@
             return IETF.RFC.`9110`.Cache.Age(seconds: Cardinal(overflow ? 2_147_483_648 : seconds))
         }
 
+        @inlinable
         public borrowing func serialize(
             _ output: IETF.RFC.`9110`.Cache.Age,
             into buffer: inout Buffer
