@@ -14,8 +14,8 @@ extension IETF.RFC.`9110`.Cache.Validation {
 
         var headers = originalRequest.headers
 
-        let etag = storedResponse.headers[.etag].first
-        let lastModified = storedResponse.headers[.lastModified].first
+        let etag = storedResponse.headers.first { $0.name == .etag }?.value
+        let lastModified = storedResponse.headers.first { $0.name == .lastModified }?.value
 
         if let etag {
             headers.remove(.ifNoneMatch)

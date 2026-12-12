@@ -8,7 +8,7 @@ extension IETF.RFC.`9110`.Cache.Storage {
 
 extension IETF.RFC.`9110`.Cache.Storage.Fields {
 
-    public static var hopByHop: [IETF.RFC.`9110`.Field.Name] {
+    public static let hopByHop: [IETF.RFC.`9110`.Field.Name] =
         [
             .connection,
             .keepAlive,
@@ -19,7 +19,6 @@ extension IETF.RFC.`9110`.Cache.Storage.Fields {
             .transferEncoding,
             .upgrade,
         ]
-    }
 
     public static func headersToStore(
         from headers: IETF.RFC.`9110`.Message.Headers,
@@ -56,7 +55,9 @@ extension IETF.RFC.`9110`.Cache.Storage.Fields {
                 return false
             }
 
-            if stored[name] != current[name] {
+            let storedValues = stored.lazy.filter { $0.name == name }.map(\.value)
+            let currentValues = current.lazy.filter { $0.name == name }.map(\.value)
+            if !storedValues.elementsEqual(currentValues) {
                 return false
             }
         }
@@ -81,7 +82,7 @@ extension IETF.RFC.`9110`.Cache.Storage.Fields {
     public static func shouldRecalculateAge(
         in headers: IETF.RFC.`9110`.Message.Headers
     ) -> Bool {
-        !headers[.age].isEmpty
+        headers.contains { $0.name == .age }
     }
 
     public static func updateAge(
