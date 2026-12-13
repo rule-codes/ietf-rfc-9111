@@ -96,30 +96,3 @@ extension IETF.RFC.`9110`.Cache.Storage.Eligibility {
         }
     }
 }
-
-extension IETF.RFC.`9110`.Cache.Storage.Eligibility {
-
-    @available(
-        *,
-        deprecated,
-        message:
-            "rewrite: IETF.RFC.`9110`.Cache.Storage.Eligibility.isStorable(method: $0, status: $1, control: $2, authorization: $3 ? .present : .absent, expires: $4 ? .present : .absent, cache: $5)"
-    )
-    public static func isStorable(
-        method: IETF.RFC.`9110`.Method,
-        status: IETF.RFC.`9110`.Status,
-        control: IETF.RFC.`9110`.Cache.Control?,
-        isAuthorized: Bool,
-        hasExpires: Bool,
-        cache: IETF.RFC.`9110`.Cache.Kind
-    ) -> Result {
-        Self.isStorable(
-            method: method,
-            status: status,
-            control: control,
-            authorization: isAuthorized ? .present : .absent,
-            expires: hasExpires ? .present : .absent,
-            cache: cache
-        )
-    }
-}
