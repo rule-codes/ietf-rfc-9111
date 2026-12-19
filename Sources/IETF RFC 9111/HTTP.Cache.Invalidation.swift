@@ -1,12 +1,12 @@
 public import IETF_RFC_3986
 public import IETF_RFC_9110
 
-extension IETF.RFC.`9110`.Cache {
+extension IETF.RFC.`9111`.Cache {
 
     @frozen public enum Invalidation {}
 }
 
-extension IETF.RFC.`9110`.Cache.Invalidation {
+extension IETF.RFC.`9111`.Cache.Invalidation {
 
     public static func targets(
         method: IETF.RFC.`9110`.Method,

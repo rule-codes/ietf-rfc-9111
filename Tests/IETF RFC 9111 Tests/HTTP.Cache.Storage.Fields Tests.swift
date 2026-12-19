@@ -4,7 +4,7 @@ import IETF_RFC_9111
 import Testing
 
 @Suite
-struct `HTTP.Cache.Storage.Fields Tests` {
+struct `RFC9111.Cache.Storage.Fields Tests` {
 
     @Test
     func `Hop-by-hop fields are not stored`() {
@@ -14,7 +14,7 @@ struct `HTTP.Cache.Storage.Fields Tests` {
             HTTP.Field(name: .etag, value: .init(unchecked: "\"abc\"")),
         ]
 
-        let stored = HTTP.Cache.Storage.Fields.headersToStore(from: headers)
+        let stored = RFC9111.Cache.Storage.Fields.headersToStore(from: headers)
 
         #expect(stored.count == 1)
         #expect(stored.first?.name == .etag)
@@ -28,7 +28,7 @@ struct `HTTP.Cache.Storage.Fields Tests` {
             HTTP.Field(name: .etag, value: .init(unchecked: "\"abc\"")),
         ]
 
-        let stored = HTTP.Cache.Storage.Fields.headersToStore(
+        let stored = RFC9111.Cache.Storage.Fields.headersToStore(
             from: headers,
             connectionOptions: [name]
         )
@@ -51,20 +51,20 @@ struct `HTTP.Cache.Storage.Fields Tests` {
 
         let vary = HTTP.Negotiation.Vary(fieldNames: ["Accept-Encoding"])
 
-        #expect(HTTP.Cache.Storage.Fields.matchesVary(vary, stored: stored, current: same))
-        #expect(!HTTP.Cache.Storage.Fields.matchesVary(vary, stored: stored, current: different))
+        #expect(RFC9111.Cache.Storage.Fields.matchesVary(vary, stored: stored, current: same))
+        #expect(!RFC9111.Cache.Storage.Fields.matchesVary(vary, stored: stored, current: different))
     }
 
     @Test
     func `Vary on all aspects never matches`() {
         #expect(
-            !HTTP.Cache.Storage.Fields.matchesVary(HTTP.Negotiation.Vary.all, stored: [], current: [])
+            !RFC9111.Cache.Storage.Fields.matchesVary(HTTP.Negotiation.Vary.all, stored: [], current: [])
         )
     }
 
     @Test
     func `No Vary field matches every request`() {
-        #expect(HTTP.Cache.Storage.Fields.matchesVary(nil, stored: [], current: []))
+        #expect(RFC9111.Cache.Storage.Fields.matchesVary(nil, stored: [], current: []))
     }
 
     @Test
@@ -77,7 +77,7 @@ struct `HTTP.Cache.Storage.Fields Tests` {
             HTTP.Field(name: .etag, value: .init(unchecked: "\"def\""))
         ]
 
-        let updated = HTTP.Cache.Storage.Fields.updateHeaders(
+        let updated = RFC9111.Cache.Storage.Fields.updateHeaders(
             stored: stored,
             with: notModified
         )
@@ -92,11 +92,11 @@ struct `HTTP.Cache.Storage.Fields Tests` {
             HTTP.Field(name: .age, value: .init(unchecked: "5"))
         ]
 
-        #expect(HTTP.Cache.Storage.Fields.shouldRecalculateAge(in: headers))
+        #expect(RFC9111.Cache.Storage.Fields.shouldRecalculateAge(in: headers))
 
-        let updated = HTTP.Cache.Storage.Fields.updateAge(
+        let updated = RFC9111.Cache.Storage.Fields.updateAge(
             in: headers,
-            to: HTTP.Cache.Age(seconds: 42)
+            to: RFC9111.Cache.Age(seconds: 42)
         )
 
         #expect(updated[.age].map(\.rawValue) == ["42"])

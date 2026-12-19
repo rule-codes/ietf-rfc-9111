@@ -3,11 +3,11 @@ import IETF_RFC_9111
 import Testing
 
 @Suite
-struct `HTTP.Cache.ReuseConditions Tests` {
+struct `RFC9111.Cache.ReuseConditions Tests` {
 
     @Test
     func `A fresh response is reused`() {
-        let decision = HTTP.Cache.ReuseConditions.canReuse(
+        let decision = RFC9111.Cache.ReuseConditions.canReuse(
             response: nil,
             request: nil,
             age: 10,
@@ -20,11 +20,11 @@ struct `HTTP.Cache.ReuseConditions Tests` {
 
     @Test
     func `no-cache on the request forces validation`() {
-        var request = HTTP.Cache.Control()
+        var request = RFC9111.Cache.Control()
         request.noCache = true
 
         #expect(
-            HTTP.Cache.ReuseConditions.canReuse(
+            RFC9111.Cache.ReuseConditions.canReuse(
                 response: nil,
                 request: request,
                 age: 10,
@@ -35,11 +35,11 @@ struct `HTTP.Cache.ReuseConditions Tests` {
 
     @Test
     func `max-stale permits a stale response`() {
-        var request = HTTP.Cache.Control()
+        var request = RFC9111.Cache.Control()
         request.maxStale = .some(.some(30))
 
         #expect(
-            HTTP.Cache.ReuseConditions.canReuse(
+            RFC9111.Cache.ReuseConditions.canReuse(
                 response: nil,
                 request: request,
                 age: 80,
@@ -50,11 +50,11 @@ struct `HTTP.Cache.ReuseConditions Tests` {
 
     @Test
     func `must-revalidate refuses a stale response`() {
-        var response = HTTP.Cache.Control()
+        var response = RFC9111.Cache.Control()
         response.mustRevalidate = true
 
         #expect(
-            HTTP.Cache.ReuseConditions.canReuse(
+            RFC9111.Cache.ReuseConditions.canReuse(
                 response: response,
                 request: nil,
                 age: 80,
@@ -65,10 +65,10 @@ struct `HTTP.Cache.ReuseConditions Tests` {
 
     @Test
     func `stale-while-revalidate serves the stale response`() {
-        var response = HTTP.Cache.Control()
+        var response = RFC9111.Cache.Control()
         response.staleWhileRevalidate = 30
 
-        let decision = HTTP.Cache.ReuseConditions.canReuse(
+        let decision = RFC9111.Cache.ReuseConditions.canReuse(
             response: response,
             request: nil,
             age: 80,
@@ -81,11 +81,11 @@ struct `HTTP.Cache.ReuseConditions Tests` {
 
     @Test
     func `proxy-revalidate refuses a stale response in a shared cache`() {
-        var response = HTTP.Cache.Control()
+        var response = RFC9111.Cache.Control()
         response.proxyRevalidate = true
 
         #expect(
-            HTTP.Cache.ReuseConditions.canReuse(
+            RFC9111.Cache.ReuseConditions.canReuse(
                 response: response,
                 request: nil,
                 age: 80,
@@ -97,13 +97,13 @@ struct `HTTP.Cache.ReuseConditions Tests` {
 
     @Test
     func `proxy-revalidate does not bind a private cache`() {
-        var response = HTTP.Cache.Control()
+        var response = RFC9111.Cache.Control()
         response.proxyRevalidate = true
-        var request = HTTP.Cache.Control()
+        var request = RFC9111.Cache.Control()
         request.maxStale = .some(.some(30))
 
         #expect(
-            HTTP.Cache.ReuseConditions.canReuse(
+            RFC9111.Cache.ReuseConditions.canReuse(
                 response: response,
                 request: request,
                 age: 80,

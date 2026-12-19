@@ -1,20 +1,20 @@
 import Cardinal
 public import IETF_RFC_5322
-public import IETF_RFC_9110
+import IETF_RFC_9110
 
-extension IETF.RFC.`9110`.Cache {
+extension IETF.RFC.`9111`.Cache {
 
     @frozen public enum Freshness {}
 }
 
-extension IETF.RFC.`9110`.Cache.Freshness {
+extension IETF.RFC.`9111`.Cache.Freshness {
 
     public static func lifetime(
-        control: IETF.RFC.`9110`.Cache.Control?,
-        expires: IETF.RFC.`9110`.Cache.Expires?,
+        control: IETF.RFC.`9111`.Cache.Control?,
+        expires: IETF.RFC.`9111`.Cache.Expires?,
         date: IETF.RFC.`5322`.DateTime?,
         lastModified: IETF.RFC.`5322`.DateTime? = nil,
-        cache: IETF.RFC.`9110`.Cache.Kind = .private,
+        cache: IETF.RFC.`9111`.Cache.Kind = .private,
         heuristics: Heuristics = .forbidden
     ) -> Double {
 
@@ -51,7 +51,7 @@ extension IETF.RFC.`9110`.Cache.Freshness {
     }
 
     public static func age(
-        carried: IETF.RFC.`9110`.Cache.Age?,
+        carried: IETF.RFC.`9111`.Cache.Age?,
         date: IETF.RFC.`5322`.DateTime?,
         now: IETF.RFC.`5322`.DateTime,
         requestTime: IETF.RFC.`5322`.DateTime? = nil,
@@ -85,15 +85,15 @@ extension IETF.RFC.`9110`.Cache.Freshness {
     }
 
     public static func isFresh(
-        control: IETF.RFC.`9110`.Cache.Control?,
-        expires: IETF.RFC.`9110`.Cache.Expires?,
-        carried: IETF.RFC.`9110`.Cache.Age?,
+        control: IETF.RFC.`9111`.Cache.Control?,
+        expires: IETF.RFC.`9111`.Cache.Expires?,
+        carried: IETF.RFC.`9111`.Cache.Age?,
         date: IETF.RFC.`5322`.DateTime?,
         lastModified: IETF.RFC.`5322`.DateTime? = nil,
         now: IETF.RFC.`5322`.DateTime,
         requestTime: IETF.RFC.`5322`.DateTime? = nil,
         responseTime: IETF.RFC.`5322`.DateTime? = nil,
-        cache: IETF.RFC.`9110`.Cache.Kind = .private,
+        cache: IETF.RFC.`9111`.Cache.Kind = .private,
         heuristics: Heuristics = .forbidden
     ) -> Bool {
 
@@ -118,12 +118,12 @@ extension IETF.RFC.`9110`.Cache.Freshness {
     }
 
     public static func staleDate(
-        control: IETF.RFC.`9110`.Cache.Control?,
-        expires: IETF.RFC.`9110`.Cache.Expires?,
+        control: IETF.RFC.`9111`.Cache.Control?,
+        expires: IETF.RFC.`9111`.Cache.Expires?,
         date: IETF.RFC.`5322`.DateTime?,
         lastModified: IETF.RFC.`5322`.DateTime? = nil,
         responseTime: IETF.RFC.`5322`.DateTime,
-        cache: IETF.RFC.`9110`.Cache.Kind = .private,
+        cache: IETF.RFC.`9111`.Cache.Kind = .private,
         heuristics: Heuristics = .forbidden
     ) -> IETF.RFC.`5322`.DateTime? {
 

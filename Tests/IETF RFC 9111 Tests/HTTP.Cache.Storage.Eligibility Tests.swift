@@ -3,15 +3,15 @@ import IETF_RFC_9111
 import Testing
 
 @Suite
-struct `HTTP.Cache.Storage.Eligibility Tests` {
+struct `RFC9111.Cache.Storage.Eligibility Tests` {
 
     @Test
     func `A cacheable status with max-age is storable`() {
-        var control = HTTP.Cache.Control()
+        var control = RFC9111.Cache.Control()
         control.maxAge = 3600
 
         #expect(
-            HTTP.Cache.Storage.Eligibility.isStorable(
+            RFC9111.Cache.Storage.Eligibility.isStorable(
                 method: .get,
                 status: 200,
                 control: control
@@ -21,7 +21,7 @@ struct `HTTP.Cache.Storage.Eligibility Tests` {
 
     @Test
     func `An unknown method is not storable`() {
-        let result = HTTP.Cache.Storage.Eligibility.isStorable(
+        let result = RFC9111.Cache.Storage.Eligibility.isStorable(
             method: .put,
             status: 200,
             control: nil
@@ -33,11 +33,11 @@ struct `HTTP.Cache.Storage.Eligibility Tests` {
 
     @Test
     func `no-store refuses storage`() {
-        var control = HTTP.Cache.Control()
+        var control = RFC9111.Cache.Control()
         control.noStore = true
 
         #expect(
-            HTTP.Cache.Storage.Eligibility.isStorable(
+            RFC9111.Cache.Storage.Eligibility.isStorable(
                 method: .get,
                 status: 200,
                 control: control
@@ -47,11 +47,11 @@ struct `HTTP.Cache.Storage.Eligibility Tests` {
 
     @Test
     func `A private response is refused by a shared cache`() {
-        var control = HTTP.Cache.Control()
+        var control = RFC9111.Cache.Control()
         control.private = .some(nil)
 
         #expect(
-            HTTP.Cache.Storage.Eligibility.isStorable(
+            RFC9111.Cache.Storage.Eligibility.isStorable(
                 method: .get,
                 status: 200,
                 control: control,
@@ -60,7 +60,7 @@ struct `HTTP.Cache.Storage.Eligibility Tests` {
         )
 
         #expect(
-            HTTP.Cache.Storage.Eligibility.isStorable(
+            RFC9111.Cache.Storage.Eligibility.isStorable(
                 method: .get,
                 status: 200,
                 control: control,
@@ -72,7 +72,7 @@ struct `HTTP.Cache.Storage.Eligibility Tests` {
     @Test
     func `An authorized request needs explicit sharing permission`() {
         #expect(
-            HTTP.Cache.Storage.Eligibility.isStorable(
+            RFC9111.Cache.Storage.Eligibility.isStorable(
                 method: .get,
                 status: 200,
                 control: nil,
@@ -85,7 +85,7 @@ struct `HTTP.Cache.Storage.Eligibility Tests` {
     @Test
     func `A status without a cacheability indicator is refused`() {
         #expect(
-            HTTP.Cache.Storage.Eligibility.isStorable(
+            RFC9111.Cache.Storage.Eligibility.isStorable(
                 method: .get,
                 status: 418,
                 control: nil
@@ -96,7 +96,7 @@ struct `HTTP.Cache.Storage.Eligibility Tests` {
     @Test
     func `An Expires field is a cacheability indicator`() {
         #expect(
-            HTTP.Cache.Storage.Eligibility.isStorable(
+            RFC9111.Cache.Storage.Eligibility.isStorable(
                 method: .get,
                 status: 418,
                 control: nil,

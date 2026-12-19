@@ -7,7 +7,7 @@
     public import IETF_RFC_9110
     import Serializer
 
-    extension IETF.RFC.`9110`.Cache.Expires {
+    extension IETF.RFC.`9111`.Cache.Expires {
 
         @frozen
         public struct Coder<
@@ -21,15 +21,15 @@
         public static var coder: Coder<ArraySlice<Byte>, [Byte]> { .init() }
     }
 
-    extension IETF.RFC.`9110`.Cache.Expires.Coder {
+    extension IETF.RFC.`9111`.Cache.Expires.Coder {
 
-        public typealias Output = IETF.RFC.`9110`.Cache.Expires
+        public typealias Output = IETF.RFC.`9111`.Cache.Expires
 
-        public typealias Failure = IETF.RFC.`9110`.Cache.Expires.Error
+        public typealias Failure = IETF.RFC.`9111`.Cache.Expires.Error
 
         public borrowing func parse(
             _ input: inout Input
-        ) throws(Failure) -> IETF.RFC.`9110`.Cache.Expires {
+        ) throws(Failure) -> IETF.RFC.`9111`.Cache.Expires {
             let text = Scanning.trimmed(Scanning.text(Scanning.line(&input)))
 
             guard !text.isEmpty else {
@@ -40,11 +40,11 @@
                 throw .invalidDate(text)
             }
 
-            return IETF.RFC.`9110`.Cache.Expires(date: date)
+            return IETF.RFC.`9111`.Cache.Expires(date: date)
         }
 
         public borrowing func serialize(
-            _ output: IETF.RFC.`9110`.Cache.Expires,
+            _ output: IETF.RFC.`9111`.Cache.Expires,
             into buffer: inout Buffer
         ) throws(Failure) {
             buffer.append(

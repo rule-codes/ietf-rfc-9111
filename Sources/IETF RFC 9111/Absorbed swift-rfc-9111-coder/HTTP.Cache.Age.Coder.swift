@@ -7,7 +7,7 @@
     public import IETF_RFC_9110
     import Serializer
 
-    extension IETF.RFC.`9110`.Cache.Age {
+    extension IETF.RFC.`9111`.Cache.Age {
 
         @frozen
         public struct Coder<
@@ -21,14 +21,14 @@
         public static var coder: Coder<ArraySlice<Byte>, [Byte]> { .init() }
     }
 
-    extension IETF.RFC.`9110`.Cache.Age.Coder {
+    extension IETF.RFC.`9111`.Cache.Age.Coder {
 
-        public typealias Output = IETF.RFC.`9110`.Cache.Age
+        public typealias Output = IETF.RFC.`9111`.Cache.Age
 
-        public typealias Failure = IETF.RFC.`9110`.Cache.Age.Error
+        public typealias Failure = IETF.RFC.`9111`.Cache.Age.Error
 
         @inlinable
-        public borrowing func parse(_ input: inout Input) throws(Failure) -> IETF.RFC.`9110`.Cache.Age {
+        public borrowing func parse(_ input: inout Input) throws(Failure) -> IETF.RFC.`9111`.Cache.Age {
             var seconds: UInt = 0
             var digits = 0
             var overflow = false
@@ -49,12 +49,12 @@
                 throw .empty
             }
 
-            return IETF.RFC.`9110`.Cache.Age(seconds: Cardinal(overflow ? 2_147_483_648 : seconds))
+            return IETF.RFC.`9111`.Cache.Age(seconds: Cardinal(overflow ? 2_147_483_648 : seconds))
         }
 
         @inlinable
         public borrowing func serialize(
-            _ output: IETF.RFC.`9110`.Cache.Age,
+            _ output: IETF.RFC.`9111`.Cache.Age,
             into buffer: inout Buffer
         ) throws(Failure) {
             let seconds = UInt(output.seconds)

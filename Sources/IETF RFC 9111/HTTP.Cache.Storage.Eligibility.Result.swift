@@ -1,6 +1,6 @@
 public import IETF_RFC_9110
 
-extension IETF.RFC.`9110`.Cache.Storage.Eligibility {
+extension IETF.RFC.`9111`.Cache.Storage.Eligibility {
 
     @frozen public enum Result: Equatable {
         case eligible
@@ -8,7 +8,7 @@ extension IETF.RFC.`9110`.Cache.Storage.Eligibility {
     }
 }
 
-extension IETF.RFC.`9110`.Cache.Storage.Eligibility.Result {
+extension IETF.RFC.`9111`.Cache.Storage.Eligibility.Result {
     public var isEligible: Bool {
         if case .eligible = self {
             return true

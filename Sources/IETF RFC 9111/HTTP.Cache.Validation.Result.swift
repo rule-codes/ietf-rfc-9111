@@ -1,6 +1,6 @@
 public import IETF_RFC_9110
 
-extension IETF.RFC.`9110`.Cache.Validation {
+extension IETF.RFC.`9111`.Cache.Validation {
 
     @frozen public enum Result<Content> {
 
@@ -16,9 +16,9 @@ extension IETF.RFC.`9110`.Cache.Validation {
     }
 }
 
-extension IETF.RFC.`9110`.Cache.Validation.Result: Equatable where Content: Equatable {}
+extension IETF.RFC.`9111`.Cache.Validation.Result: Equatable where Content: Equatable {}
 
-extension IETF.RFC.`9110`.Cache.Validation.Result {
+extension IETF.RFC.`9111`.Cache.Validation.Result {
 
     public var canUseStoredResponse: Bool {
         switch self {

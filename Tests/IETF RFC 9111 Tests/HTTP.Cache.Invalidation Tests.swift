@@ -4,14 +4,14 @@ import IETF_RFC_9111
 import Testing
 
 @Suite
-struct `HTTP.Cache.Invalidation Tests` {
+struct `RFC9111.Cache.Invalidation Tests` {
 
     @Test
     func `A safe method invalidates nothing`() throws {
         let target = HTTP.Target.resource(try IETF.RFC.`3986`.URI("https://example.com/a"))
 
         #expect(
-            HTTP.Cache.Invalidation.targets(method: .get, status: 200, target: target).isEmpty
+            RFC9111.Cache.Invalidation.targets(method: .get, status: 200, target: target).isEmpty
         )
     }
 
@@ -19,7 +19,7 @@ struct `HTTP.Cache.Invalidation Tests` {
     func `An unsafe method invalidates its own target`() throws {
         let target = HTTP.Target.resource(try IETF.RFC.`3986`.URI("https://example.com/a"))
 
-        let targets = HTTP.Cache.Invalidation.targets(
+        let targets = RFC9111.Cache.Invalidation.targets(
             method: .post,
             status: 200,
             target: target
@@ -34,7 +34,7 @@ struct `HTTP.Cache.Invalidation Tests` {
         let target = HTTP.Target.resource(try IETF.RFC.`3986`.URI("https://example.com/a"))
         let location = try IETF.RFC.`3986`.URI("https://example.com/b")
 
-        let targets = HTTP.Cache.Invalidation.targets(
+        let targets = RFC9111.Cache.Invalidation.targets(
             method: .post,
             status: 201,
             target: target,
@@ -50,7 +50,7 @@ struct `HTTP.Cache.Invalidation Tests` {
         let location = try IETF.RFC.`3986`.URI("https://elsewhere.example/b")
 
         #expect(
-            HTTP.Cache.Invalidation.targets(
+            RFC9111.Cache.Invalidation.targets(
                 method: .post,
                 status: 201,
                 target: target,
@@ -64,7 +64,7 @@ struct `HTTP.Cache.Invalidation Tests` {
         let target = HTTP.Target.resource(try IETF.RFC.`3986`.URI("https://example.com/a"))
 
         #expect(
-            HTTP.Cache.Invalidation.targets(method: .post, status: 404, target: target).isEmpty
+            RFC9111.Cache.Invalidation.targets(method: .post, status: 404, target: target).isEmpty
         )
     }
 }

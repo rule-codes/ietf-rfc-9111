@@ -1,12 +1,12 @@
 import Cardinal
 public import IETF_RFC_9110
 
-extension IETF.RFC.`9110`.Cache.Storage {
+extension IETF.RFC.`9111`.Cache.Storage {
 
     @frozen public enum Fields {}
 }
 
-extension IETF.RFC.`9110`.Cache.Storage.Fields {
+extension IETF.RFC.`9111`.Cache.Storage.Fields {
 
     public static let hopByHop: [IETF.RFC.`9110`.Field.Name] =
         [
@@ -87,7 +87,7 @@ extension IETF.RFC.`9110`.Cache.Storage.Fields {
 
     public static func updateAge(
         in headers: IETF.RFC.`9110`.Message.Headers,
-        to age: IETF.RFC.`9110`.Cache.Age
+        to age: IETF.RFC.`9111`.Cache.Age
     ) -> IETF.RFC.`9110`.Message.Headers {
         var result = headers
 

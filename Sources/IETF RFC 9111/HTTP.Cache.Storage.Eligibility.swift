@@ -1,19 +1,19 @@
 public import IETF_RFC_9110
 
-extension IETF.RFC.`9110`.Cache.Storage {
+extension IETF.RFC.`9111`.Cache.Storage {
 
     @frozen public enum Eligibility {}
 }
 
-extension IETF.RFC.`9110`.Cache.Storage.Eligibility {
+extension IETF.RFC.`9111`.Cache.Storage.Eligibility {
 
     public static func isStorable(
         method: IETF.RFC.`9110`.Method,
         status: IETF.RFC.`9110`.Status,
-        control: IETF.RFC.`9110`.Cache.Control?,
+        control: IETF.RFC.`9111`.Cache.Control?,
         authorization: Presence = .absent,
         expires: Presence = .absent,
-        cache: IETF.RFC.`9110`.Cache.Kind = .shared
+        cache: IETF.RFC.`9111`.Cache.Kind = .shared
     ) -> Result {
 
         guard Self.isUnderstood(method) else {
@@ -57,7 +57,7 @@ extension IETF.RFC.`9110`.Cache.Storage.Eligibility {
         }
     }
 
-    private static func permitsSharing(_ control: IETF.RFC.`9110`.Cache.Control?) -> Bool {
+    private static func permitsSharing(_ control: IETF.RFC.`9111`.Cache.Control?) -> Bool {
         guard let control else {
             return false
         }
@@ -66,7 +66,7 @@ extension IETF.RFC.`9110`.Cache.Storage.Eligibility {
     }
 
     private static func isCacheable(
-        control: IETF.RFC.`9110`.Cache.Control?,
+        control: IETF.RFC.`9111`.Cache.Control?,
         expires: Presence,
         status: IETF.RFC.`9110`.Status
     ) -> Bool {

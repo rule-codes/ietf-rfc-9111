@@ -1,7 +1,7 @@
 public import IETF_RFC_3986
 public import IETF_RFC_9110
 
-extension IETF.RFC.`9110`.Cache.Invalidation {
+extension IETF.RFC.`9111`.Cache.Invalidation {
 
     @frozen public enum Target: Equatable {
 
@@ -13,7 +13,7 @@ extension IETF.RFC.`9110`.Cache.Invalidation {
     }
 }
 
-extension IETF.RFC.`9110`.Cache.Invalidation.Target {
+extension IETF.RFC.`9111`.Cache.Invalidation.Target {
 
     public var isMandatory: Bool {
         if case .requestTarget = self {

@@ -8,18 +8,18 @@
     import Testing
 
     @Suite
-    struct `HTTP.Cache.Age.Coder Tests` {
+    struct `RFC9111.Cache.Age.Coder Tests` {
 
         @Test
         func `An age round-trips through bytes`() throws {
-            let age = HTTP.Cache.Age(seconds: 120)
+            let age = RFC9111.Cache.Age(seconds: 120)
 
             var bytes: [Byte] = []
-            try HTTP.Cache.Age.coder.serialize(age, into: &bytes)
+            try RFC9111.Cache.Age.coder.serialize(age, into: &bytes)
             #expect(bytes == [Byte](utf8: "120"))
 
             var input = bytes[...]
-            #expect(try HTTP.Cache.Age.coder.parse(&input) == age)
+            #expect(try RFC9111.Cache.Age.coder.parse(&input) == age)
             #expect(input.isEmpty)
         }
 
@@ -27,7 +27,7 @@
         func `An age stops at the first non-digit`() throws {
             var input = [Byte](utf8: "120, 30")[...]
 
-            #expect(try HTTP.Cache.Age.coder.parse(&input) == HTTP.Cache.Age(seconds: 120))
+            #expect(try RFC9111.Cache.Age.coder.parse(&input) == RFC9111.Cache.Age(seconds: 120))
             #expect(input.first?.bitPattern == 0x2C)
         }
 
@@ -35,8 +35,8 @@
         func `An empty age is refused`() {
             var input = [Byte](utf8: "invalid")[...]
 
-            #expect(throws: HTTP.Cache.Age.Error.empty) {
-                try HTTP.Cache.Age.coder.parse(&input)
+            #expect(throws: RFC9111.Cache.Age.Error.empty) {
+                try RFC9111.Cache.Age.coder.parse(&input)
             }
         }
 
@@ -44,8 +44,8 @@
         func `A negative age is not a number of seconds`() {
             var input = [Byte](utf8: "-5")[...]
 
-            #expect(throws: HTTP.Cache.Age.Error.empty) {
-                try HTTP.Cache.Age.coder.parse(&input)
+            #expect(throws: RFC9111.Cache.Age.Error.empty) {
+                try RFC9111.Cache.Age.coder.parse(&input)
             }
         }
     }

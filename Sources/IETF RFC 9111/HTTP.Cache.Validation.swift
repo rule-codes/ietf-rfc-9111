@@ -1,11 +1,11 @@
 public import IETF_RFC_9110
 
-extension IETF.RFC.`9110`.Cache {
+extension IETF.RFC.`9111`.Cache {
 
     @frozen public enum Validation {}
 }
 
-extension IETF.RFC.`9110`.Cache.Validation {
+extension IETF.RFC.`9111`.Cache.Validation {
 
     public static func request<Content>(
         for storedResponse: IETF.RFC.`9110`.Message.Response<Content>,
@@ -39,8 +39,8 @@ extension IETF.RFC.`9110`.Cache.Validation {
     public static func outcome<Content>(
         of validationResponse: IETF.RFC.`9110`.Message.Response<Content>,
         storedResponse: IETF.RFC.`9110`.Message.Response<Content>,
-        storedControl: IETF.RFC.`9110`.Cache.Control?,
-        cache: IETF.RFC.`9110`.Cache.Kind = .private
+        storedControl: IETF.RFC.`9111`.Cache.Control?,
+        cache: IETF.RFC.`9111`.Cache.Kind = .private
     ) -> Result<Content> {
 
         if validationResponse.status.code == 304 {
@@ -65,8 +65,8 @@ extension IETF.RFC.`9110`.Cache.Validation {
     }
 
     private static func permitsStale(
-        _ control: IETF.RFC.`9110`.Cache.Control?,
-        cache: IETF.RFC.`9110`.Cache.Kind
+        _ control: IETF.RFC.`9111`.Cache.Control?,
+        cache: IETF.RFC.`9111`.Cache.Kind
     ) -> Bool {
         guard let control else {
             return true

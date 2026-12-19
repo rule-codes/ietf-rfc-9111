@@ -1,7 +1,7 @@
 public import IETF_RFC_5322
-public import IETF_RFC_9110
+import IETF_RFC_9110
 
-extension IETF.RFC.`9110`.Cache {
+extension IETF.RFC.`9111`.Cache {
 
     @frozen public struct Expires: Sendable, Equatable, Hashable {
 
@@ -13,7 +13,7 @@ extension IETF.RFC.`9110`.Cache {
     }
 }
 
-extension IETF.RFC.`9110`.Cache.Expires {
+extension IETF.RFC.`9111`.Cache.Expires {
 
     public func isExpired(at now: IETF.RFC.`5322`.DateTime) -> Bool {
         date.secondsSinceEpoch < now.secondsSinceEpoch
@@ -24,8 +24,8 @@ extension IETF.RFC.`9110`.Cache.Expires {
     }
 }
 
-extension IETF.RFC.`9110`.Cache.Expires: Comparable {
-    public static func < (lhs: IETF.RFC.`9110`.Cache.Expires, rhs: IETF.RFC.`9110`.Cache.Expires) -> Bool {
+extension IETF.RFC.`9111`.Cache.Expires: Comparable {
+    public static func < (lhs: IETF.RFC.`9111`.Cache.Expires, rhs: IETF.RFC.`9111`.Cache.Expires) -> Bool {
         lhs.date.secondsSinceEpoch < rhs.date.secondsSinceEpoch
     }
 }

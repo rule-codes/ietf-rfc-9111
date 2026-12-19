@@ -1,18 +1,18 @@
 public import IETF_RFC_9110
 
-extension IETF.RFC.`9110`.Cache {
+extension IETF.RFC.`9111`.Cache {
 
     @frozen public enum ReuseConditions {}
 }
 
-extension IETF.RFC.`9110`.Cache.ReuseConditions {
+extension IETF.RFC.`9111`.Cache.ReuseConditions {
 
     public static func canReuse(
-        response: IETF.RFC.`9110`.Cache.Control?,
-        request: IETF.RFC.`9110`.Cache.Control?,
+        response: IETF.RFC.`9111`.Cache.Control?,
+        request: IETF.RFC.`9111`.Cache.Control?,
         age: Double,
         freshnessLifetime: Double,
-        cache: IETF.RFC.`9110`.Cache.Kind = .private
+        cache: IETF.RFC.`9111`.Cache.Kind = .private
     ) -> Decision {
 
         let isFresh = age < freshnessLifetime

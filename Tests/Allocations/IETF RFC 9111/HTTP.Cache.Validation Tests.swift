@@ -23,17 +23,17 @@
         @Test
         func `IETF.RFC.9110.Cache.Validation.request(for:from:) adds If-None-Match`() {
             // CEILING: the request's headers grow by one field.
-            Self.record("IETF.RFC.`9110`.Cache.Validation.request(for:from:)", expected: 1) {
-                Benchmark.consume(IETF.RFC.`9110`.Cache.Validation.request(for: Self.storedResponse, from: Self.originalRequest))
+            Self.record("IETF.RFC.`9111`.Cache.Validation.request(for:from:)", expected: 1) {
+                Benchmark.consume(IETF.RFC.`9111`.Cache.Validation.request(for: Self.storedResponse, from: Self.originalRequest))
             }
         }
 
         @Test
         func `IETF.RFC.9110.Cache.Validation.outcome updates the stored response`() {
             // CEILING: the stored headers are updated in a new list.
-            Self.record("IETF.RFC.`9110`.Cache.Validation.outcome(of:storedResponse:storedControl:cache:)", expected: 1) {
+            Self.record("IETF.RFC.`9111`.Cache.Validation.outcome(of:storedResponse:storedControl:cache:)", expected: 1) {
                 Benchmark.consume(
-                    IETF.RFC.`9110`.Cache.Validation.outcome(of: Self.validationResponse, storedResponse: Self.storedResponse, storedControl: nil)
+                    IETF.RFC.`9111`.Cache.Validation.outcome(of: Self.validationResponse, storedResponse: Self.storedResponse, storedControl: nil)
                 )
             }
         }
@@ -41,15 +41,15 @@
         @Test
         func `IETF.RFC.9110.Cache.Invalidation.targets lists the request target`() {
             // CEILING: the targets are one list.
-            Self.record("IETF.RFC.`9110`.Cache.Invalidation.targets(method:status:target:location:contentLocation:)", expected: 1) {
-                Benchmark.consume(IETF.RFC.`9110`.Cache.Invalidation.targets(method: .post, status: 200, target: Self.invalidatedTarget))
+            Self.record("IETF.RFC.`9111`.Cache.Invalidation.targets(method:status:target:location:contentLocation:)", expected: 1) {
+                Benchmark.consume(IETF.RFC.`9111`.Cache.Invalidation.targets(method: .post, status: 200, target: Self.invalidatedTarget))
             }
         }
 
         @Test
         func `IETF.RFC.9110.Cache.Invalidation.Target.isMandatory reads the case`() {
-            Self.record("IETF.RFC.`9110`.Cache.Invalidation.Target.isMandatory", expected: 0) {
-                Benchmark.consume(IETF.RFC.`9110`.Cache.Invalidation.Target.requestTarget(Self.invalidatedTarget).isMandatory)
+            Self.record("IETF.RFC.`9111`.Cache.Invalidation.Target.isMandatory", expected: 0) {
+                Benchmark.consume(IETF.RFC.`9111`.Cache.Invalidation.Target.requestTarget(Self.invalidatedTarget).isMandatory)
             }
         }
     }

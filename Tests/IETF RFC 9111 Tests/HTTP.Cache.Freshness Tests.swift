@@ -5,17 +5,17 @@ import IETF_RFC_9111
 import Testing
 
 @Suite
-struct `HTTP.Cache.Freshness Tests` {
+struct `RFC9111.Cache.Freshness Tests` {
 
     static let date = IETF.RFC.`5322`.DateTime(secondsSinceEpoch: 1_445_412_480)
 
     @Test
     func `max-age gives the freshness lifetime`() {
-        var control = HTTP.Cache.Control()
+        var control = RFC9111.Cache.Control()
         control.maxAge = 3600
 
         #expect(
-            HTTP.Cache.Freshness.lifetime(
+            RFC9111.Cache.Freshness.lifetime(
                 control: control,
                 expires: nil,
                 date: Self.date
@@ -25,12 +25,12 @@ struct `HTTP.Cache.Freshness Tests` {
 
     @Test
     func `s-maxage overrides max-age for a shared cache`() {
-        var control = HTTP.Cache.Control()
+        var control = RFC9111.Cache.Control()
         control.maxAge = 60
         control.sMaxage = 600
 
         #expect(
-            HTTP.Cache.Freshness.lifetime(
+            RFC9111.Cache.Freshness.lifetime(
                 control: control,
                 expires: nil,
                 date: Self.date,
@@ -39,7 +39,7 @@ struct `HTTP.Cache.Freshness Tests` {
         )
 
         #expect(
-            HTTP.Cache.Freshness.lifetime(
+            RFC9111.Cache.Freshness.lifetime(
                 control: control,
                 expires: nil,
                 date: Self.date
@@ -49,12 +49,12 @@ struct `HTTP.Cache.Freshness Tests` {
 
     @Test
     func `Expires is the lifetime when no directive applies`() {
-        let expires = HTTP.Cache.Expires(
+        let expires = RFC9111.Cache.Expires(
             date: IETF.RFC.`5322`.DateTime(secondsSinceEpoch: Self.date.secondsSinceEpoch + 120)
         )
 
         #expect(
-            HTTP.Cache.Freshness.lifetime(
+            RFC9111.Cache.Freshness.lifetime(
                 control: nil,
                 expires: expires,
                 date: Self.date
@@ -67,7 +67,7 @@ struct `HTTP.Cache.Freshness Tests` {
         let lastModified = IETF.RFC.`5322`.DateTime(secondsSinceEpoch: Self.date.secondsSinceEpoch - 1000)
 
         #expect(
-            HTTP.Cache.Freshness.lifetime(
+            RFC9111.Cache.Freshness.lifetime(
                 control: nil,
                 expires: nil,
                 date: Self.date,
@@ -80,7 +80,7 @@ struct `HTTP.Cache.Freshness Tests` {
     @Test
     func `Without any indicator the lifetime is zero`() {
         #expect(
-            HTTP.Cache.Freshness.lifetime(
+            RFC9111.Cache.Freshness.lifetime(
                 control: nil,
                 expires: nil,
                 date: Self.date
@@ -94,8 +94,8 @@ struct `HTTP.Cache.Freshness Tests` {
         let now = IETF.RFC.`5322`.DateTime(secondsSinceEpoch: Self.date.secondsSinceEpoch + 100)
 
         #expect(
-            HTTP.Cache.Freshness.age(
-                carried: HTTP.Cache.Age(seconds: 5),
+            RFC9111.Cache.Freshness.age(
+                carried: RFC9111.Cache.Age(seconds: 5),
                 date: Self.date,
                 now: now,
                 requestTime: Self.date,
@@ -106,11 +106,11 @@ struct `HTTP.Cache.Freshness Tests` {
 
     @Test
     func `A response younger than its lifetime is fresh`() {
-        var control = HTTP.Cache.Control()
+        var control = RFC9111.Cache.Control()
         control.maxAge = 3600
 
         #expect(
-            HTTP.Cache.Freshness.isFresh(
+            RFC9111.Cache.Freshness.isFresh(
                 control: control,
                 expires: nil,
                 carried: nil,
@@ -123,11 +123,11 @@ struct `HTTP.Cache.Freshness Tests` {
 
     @Test
     func `A stale date exists only for a positive lifetime`() {
-        var control = HTTP.Cache.Control()
+        var control = RFC9111.Cache.Control()
         control.maxAge = 60
 
         #expect(
-            HTTP.Cache.Freshness.staleDate(
+            RFC9111.Cache.Freshness.staleDate(
                 control: control,
                 expires: nil,
                 date: Self.date,
@@ -136,7 +136,7 @@ struct `HTTP.Cache.Freshness Tests` {
         )
 
         #expect(
-            HTTP.Cache.Freshness.staleDate(
+            RFC9111.Cache.Freshness.staleDate(
                 control: nil,
                 expires: nil,
                 date: Self.date,

@@ -1,6 +1,6 @@
 public import IETF_RFC_9110
 
-extension IETF.RFC.`9110`.Cache.ReuseConditions {
+extension IETF.RFC.`9111`.Cache.ReuseConditions {
 
     @frozen public enum Decision: Sendable, Equatable {
 
@@ -12,7 +12,7 @@ extension IETF.RFC.`9110`.Cache.ReuseConditions {
     }
 }
 
-extension IETF.RFC.`9110`.Cache.ReuseConditions.Decision {
+extension IETF.RFC.`9111`.Cache.ReuseConditions.Decision {
     public var allowsReuse: Bool {
         switch self {
         case .canReuse, .canReuseStaleWhileRevalidating:
