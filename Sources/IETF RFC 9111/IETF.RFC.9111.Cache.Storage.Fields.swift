@@ -47,6 +47,9 @@ extension IETF.RFC.`9111`.Cache.Storage.Fields {
             return false
         }
 
+        let storedByName = Dictionary(grouping: stored, by: \.name)
+        let currentByName = Dictionary(grouping: current, by: \.name)
+
         for fieldName in vary.fieldNames {
             let name: IETF.RFC.`9110`.Field.Name
             do throws(IETF.RFC.`9110`.Field.Name.Error) {
@@ -55,8 +58,8 @@ extension IETF.RFC.`9111`.Cache.Storage.Fields {
                 return false
             }
 
-            let storedValues = stored.lazy.filter { $0.name == name }.map(\.value)
-            let currentValues = current.lazy.filter { $0.name == name }.map(\.value)
+            let storedValues = (storedByName[name] ?? []).map(\.value)
+            let currentValues = (currentByName[name] ?? []).map(\.value)
             if !storedValues.elementsEqual(currentValues) {
                 return false
             }
