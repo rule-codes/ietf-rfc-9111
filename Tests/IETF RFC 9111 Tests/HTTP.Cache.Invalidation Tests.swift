@@ -67,4 +67,15 @@ struct `RFC9111.Cache.Invalidation Tests` {
             RFC9111.Cache.Invalidation.targets(method: .post, status: 404, target: target).isEmpty
         )
     }
+
+    @Test
+    func `A Location without a port is same-origin under a scheme that has no default port`() throws {
+        let target = HTTP.Target.resource(try IETF.RFC.`3986`.URI("foo://example.com/a"))
+        let location = try IETF.RFC.`3986`.URI("foo://example.com/b")
+
+        #expect(
+            RFC9111.Cache.Invalidation.targets(method: .post, status: 201, target: target, location: location)
+                == [.requestTarget(target), .location(location)]
+        )
+    }
 }

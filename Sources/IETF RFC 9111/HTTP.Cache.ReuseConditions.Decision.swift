@@ -2,7 +2,7 @@ public import IETF_RFC_9110
 
 extension IETF.RFC.`9111`.Cache.ReuseConditions {
 
-    @frozen public enum Decision: Sendable, Equatable {
+    @frozen public enum Decision: Equatable {
 
         case canReuse(fresh: Bool)
 
@@ -33,3 +33,5 @@ extension IETF.RFC.`9111`.Cache.ReuseConditions.Decision {
         }
     }
 }
+
+extension IETF.RFC.`9111`.Cache.ReuseConditions.Decision: Swift.Hashable {}

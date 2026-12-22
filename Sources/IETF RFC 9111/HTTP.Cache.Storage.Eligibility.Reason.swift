@@ -11,3 +11,5 @@ extension IETF.RFC.`9111`.Cache.Storage.Eligibility {
         case noCacheabilityIndicator
     }
 }
+
+extension IETF.RFC.`9111`.Cache.Storage.Eligibility.Reason: Swift.Hashable {}

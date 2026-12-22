@@ -104,4 +104,34 @@ struct `RFC9111.Cache.Storage.Eligibility Tests` {
             ) == .eligible
         )
     }
+
+    @Test
+    func `must-revalidate and s-maxage permit sharing an authorized response`() {
+        var revalidated = RFC9111.Cache.Control()
+        revalidated.mustRevalidate = true
+        var shared = RFC9111.Cache.Control()
+        shared.sMaxage = 60
+
+        for control in [revalidated, shared] {
+            #expect(
+                RFC9111.Cache.Storage.Eligibility.isStorable(
+                    method: .get,
+                    status: 200,
+                    control: control,
+                    authorization: .present
+                ) == .eligible
+            )
+        }
+    }
+
+    @Test
+    func `s-maxage alone makes a status storable that is not heuristically cacheable`() {
+        var control = RFC9111.Cache.Control()
+        control.sMaxage = 60
+
+        #expect(
+            RFC9111.Cache.Storage.Eligibility.isStorable(method: .get, status: 418, control: control)
+                == .eligible
+        )
+    }
 }

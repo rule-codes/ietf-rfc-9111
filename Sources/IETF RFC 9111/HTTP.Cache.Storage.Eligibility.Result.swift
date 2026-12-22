@@ -16,3 +16,5 @@ extension IETF.RFC.`9111`.Cache.Storage.Eligibility.Result {
         return false
     }
 }
+
+extension IETF.RFC.`9111`.Cache.Storage.Eligibility.Result: Swift.Hashable {}

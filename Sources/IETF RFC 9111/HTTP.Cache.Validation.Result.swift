@@ -30,3 +30,6 @@ extension IETF.RFC.`9111`.Cache.Validation.Result {
         }
     }
 }
+
+extension IETF.RFC.`9111`.Cache.Validation.Result: Swift.Sendable where Content: Swift.Sendable {}
+extension IETF.RFC.`9111`.Cache.Validation.Result: Swift.Hashable where Content: Swift.Hashable {}

@@ -22,3 +22,5 @@ extension IETF.RFC.`9111`.Cache.Invalidation.Target {
         return false
     }
 }
+
+extension IETF.RFC.`9111`.Cache.Invalidation.Target: Swift.Hashable {}
