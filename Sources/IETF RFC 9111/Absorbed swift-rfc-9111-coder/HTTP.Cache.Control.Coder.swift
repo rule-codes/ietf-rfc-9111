@@ -208,7 +208,7 @@
 
         fileprivate static func deltaSeconds(_ value: String) -> Int? {
             guard !value.isEmpty, value.utf8.allSatisfy({ (0x30...0x39).contains($0) }) else { return nil }
-            return Int(value) ?? 2_147_483_648
+            return Int(value) ?? Int(clamping: 2_147_483_648 as Int64)
         }
     }
 #endif
