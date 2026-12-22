@@ -36,7 +36,7 @@
                 throw .empty
             }
 
-            guard let date = IETF.RFC.`5322`.DateTime(IETF.RFC.`9110`.Field.Value(unchecked: text)) else {
+            guard let date = IETF.RFC.`9110`.Field.Value(unchecked: text).dateTime else {
                 throw .invalidDate(text)
             }
 
@@ -49,7 +49,7 @@
         ) throws(Failure) {
             buffer.append(
                 contentsOf: Scanning.bytes(
-                    IETF.RFC.`9110`.Field(dateTime: output.date).value.description
+                    IETF.RFC.`9110`.Field.Value(dateTime: output.date).text
                 )
             )
         }
