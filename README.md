@@ -1,16 +1,65 @@
 # ietf-rfc-9111
 
-Use this package when you build an HTTP cache, or a client that honours caching, and need the RFC 9111 decisions: whether a response may be stored, how long it stays fresh, whether a stored response may be reused, how to revalidate it, and what an unsafe request invalidates. It stores nothing itself. The types extend the `IETF.RFC.`9111`.Cache` namespace from ietf-rfc-9110. Start from `IETF.RFC.`9111`.Cache.Storage.Eligibility` to decide on storing, `IETF.RFC.`9111`.Cache.Freshness` and `IETF.RFC.`9111`.Cache.ReuseConditions` to decide on reuse, and `IETF.RFC.`9111`.Cache.Validation` to revalidate. For HTTP/1.1 message framing, use ietf-rfc-9112.
+Use this package when you build an HTTP cache, or a client that honours caching, and need the RFC 9111 decisions: whether a response may be stored, how long it stays fresh, whether a stored response may be reused, how to revalidate it, and what an unsafe request invalidates.
 
-## Laws
+Class: standard.
 
-- `IETF.RFC.`9111`.Cache.Storage.Eligibility.isStorable(method:status:control:authorization:expires:cache:)` checks in this order. Only GET, HEAD and POST are understood. The status must be final. `no-store` refuses. A shared cache refuses `private`. A shared cache refuses an authorized request unless the response has `public`, `must-revalidate` or `s-maxage`. Last, the response needs an indicator: `public`, `private`, `max-age`, `s-maxage`, an Expires field, or a status that is cacheable by default (200, 203, 204, 206, 300, 301, 308, 404, 405, 410, 414, 501). The cache is treated as shared unless you say otherwise.
-- The freshness lifetime comes from the first that applies: `s-maxage` in a shared cache, `max-age`, Expires minus Date (never below zero), then, only when heuristics are allowed, a tenth of the time between Last-Modified and Date, capped at one day. Otherwise it is zero.
-- The current age follows RFC 9111 section 4.2.3: the larger of the apparent age and the carried Age plus the response delay, plus the time the response has been resident. A response is fresh only while its age is strictly below its lifetime. `IETF.RFC.`9111`.Cache.Freshness.staleDate(control:expires:date:lastModified:responseTime:cache:heuristics:)` is nil when the lifetime is zero.
-- `IETF.RFC.`9111`.Cache.ReuseConditions.canReuse(response:request:age:freshnessLifetime:cache:)` requires validation for `no-cache` on the request or the response, even when fresh. A fresh response also needs validation when it is older than the request's `max-age` or has less freshness left than its `min-fresh`. A stale response needs validation under `must-revalidate`, and in a shared cache under `proxy-revalidate`; the cache is treated as private unless you say otherwise. Otherwise a request's `max-stale` allows any staleness when it has no value, and staleness up to its value when it has one. Without `max-stale`, the response's `stale-while-revalidate` allows reuse while a validation runs, which still counts as requiring validation.
-- `IETF.RFC.`9111`.Cache.Validation.request(for:from:)` adds If-None-Match from a stored ETag. It adds If-Modified-Since from Last-Modified only when there is no ETag.
-- `IETF.RFC.`9111`.Cache.Validation.outcome(of:storedResponse:storedControl:cache:)`: a 304 keeps the stored status and content and replaces each stored field that the 304 also carries. Any other 2xx or 3xx replaces the stored response. A 1xx is interim: the validation has no outcome yet and the stored response is not used. A 5xx allows the stale response to be served unless its Cache-Control has `no-cache` or `must-revalidate`, or, in a shared cache, `proxy-revalidate` or `s-maxage` (RFC 9111 section 4.2.4); the cache is treated as private unless you say otherwise. A 4xx is a client error.
-- `IETF.RFC.`9111`.Cache.Invalidation.targets(method:status:target:location:contentLocation:)` invalidates only after PUT, DELETE or POST with a status that isn't 4xx or 5xx. The request target is always included. Location and Content-Location are included only when they have the target's scheme, host and port, a missing port counting as the scheme's default.
-- Before storing, the hop-by-hop fields and every field named in Connection are dropped. A missing Vary matches every request, `Vary: *` matches none, and otherwise each named request field must be equal in the stored and the current request.
-- Reading Cache-Control ignores unknown directives and signed numbers such as `max-age=-5`. A number too large for `Int` is read as 2147483648, as is an Age that large. `max-stale` and `private` without a value are present and distinct from absent. A quoted `private` value is read as a list of field names.
-- Expires is written as an IMF-fixdate. A value that isn't a date fails rather than counting as already expired.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/ietf-rfc-9111", branch: "main")`
+- `.product(name: "IETF RFC 9111", package: "ietf-rfc-9111")`
+
+## Products
+
+- `IETF RFC 9111` (library)
+
+## Traits
+
+- `Coder`
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### IETF_RFC_9111
+
+- `IETF.RFC.9111` (enum)
+- `IETF.RFC.9111.Cache` (enum)
+- `IETF.RFC.9111.Cache.Age` (struct)
+- `IETF.RFC.9111.Cache.Age.Coder` (struct)
+- `IETF.RFC.9111.Cache.Age.Coder.Failure` (typealias)
+- `IETF.RFC.9111.Cache.Age.Coder.Output` (typealias)
+- `IETF.RFC.9111.Cache.Age.Error` (enum)
+- `IETF.RFC.9111.Cache.Control` (struct)
+- `IETF.RFC.9111.Cache.Control.Coder` (struct)
+- `IETF.RFC.9111.Cache.Control.Coder.Failure` (typealias)
+- `IETF.RFC.9111.Cache.Control.Coder.Output` (typealias)
+- `IETF.RFC.9111.Cache.Expires` (struct)
+- `IETF.RFC.9111.Cache.Expires.Coder` (struct)
+- `IETF.RFC.9111.Cache.Expires.Coder.Failure` (typealias)
+- `IETF.RFC.9111.Cache.Expires.Coder.Output` (typealias)
+- `IETF.RFC.9111.Cache.Expires.Error` (enum)
+- `IETF.RFC.9111.Cache.Freshness` (enum)
+- `IETF.RFC.9111.Cache.Freshness.Heuristics` (enum)
+- `IETF.RFC.9111.Cache.Invalidation` (enum)
+- `IETF.RFC.9111.Cache.Invalidation.Target` (enum)
+- `IETF.RFC.9111.Cache.Kind` (enum)
+- `IETF.RFC.9111.Cache.ReuseConditions` (enum)
+- `IETF.RFC.9111.Cache.ReuseConditions.Decision` (enum)
+- `IETF.RFC.9111.Cache.ReuseConditions.Reason` (enum)
+- `IETF.RFC.9111.Cache.Storage` (enum)
+- `IETF.RFC.9111.Cache.Storage.Eligibility` (enum)
+- `IETF.RFC.9111.Cache.Storage.Eligibility.Presence` (enum)
+- `IETF.RFC.9111.Cache.Storage.Eligibility.Reason` (enum)
+- `IETF.RFC.9111.Cache.Storage.Eligibility.Result` (enum)
+- `IETF.RFC.9111.Cache.Storage.Fields` (enum)
+- `IETF.RFC.9111.Cache.Validation` (enum)
+- `IETF.RFC.9111.Cache.Validation.Result` (enum)
