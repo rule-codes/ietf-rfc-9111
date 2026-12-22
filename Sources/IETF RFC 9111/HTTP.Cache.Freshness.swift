@@ -29,7 +29,7 @@ extension IETF.RFC.`9111`.Cache.Freshness {
         }
 
         if let expires, let date {
-            return max(0, expires.date.timeIntervalSince(date))
+            return max(0, IETF.RFC.`9111`.Clock.seconds(expires.date, since: date))
         }
 
         if heuristics == .allowed {
@@ -47,7 +47,7 @@ extension IETF.RFC.`9111`.Cache.Freshness {
             return 0
         }
 
-        return min(date.timeIntervalSince(lastModified) * 0.1, 86400)
+        return min(IETF.RFC.`9111`.Clock.seconds(date, since: lastModified) * 0.1, 86400)
     }
 
     public static func age(
@@ -66,19 +66,19 @@ extension IETF.RFC.`9111`.Cache.Freshness {
 
         var apparentAge: Double = 0
         if let responseTime {
-            apparentAge = max(0, responseTime.timeIntervalSince(date))
+            apparentAge = max(0, IETF.RFC.`9111`.Clock.seconds(responseTime, since: date))
         }
 
         var responseDelay: Double = 0
         if let requestTime, let responseTime {
-            responseDelay = responseTime.timeIntervalSince(requestTime)
+            responseDelay = IETF.RFC.`9111`.Clock.seconds(responseTime, since: requestTime)
         }
 
         let correctedInitialAge = max(apparentAge, carriedAge + responseDelay)
 
         var residentTime: Double = 0
         if let responseTime {
-            residentTime = now.timeIntervalSince(responseTime)
+            residentTime = IETF.RFC.`9111`.Clock.seconds(now, since: responseTime)
         }
 
         return correctedInitialAge + residentTime
@@ -140,6 +140,6 @@ extension IETF.RFC.`9111`.Cache.Freshness {
             return nil
         }
 
-        return responseTime.adding(freshnessLifetime)
+        return IETF.RFC.`9111`.Clock.date(responseTime, plus: freshnessLifetime)
     }
 }

@@ -20,7 +20,7 @@ extension IETF.RFC.`9111`.Cache.Expires {
     }
 
     public func timeRemaining(from now: IETF.RFC.`5322`.DateTime) -> Double {
-        date.timeIntervalSince(now)
+        IETF.RFC.`9111`.Clock.seconds(date, since: now)
     }
 }
 
