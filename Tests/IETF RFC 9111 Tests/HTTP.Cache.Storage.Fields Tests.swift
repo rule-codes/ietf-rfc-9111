@@ -56,6 +56,34 @@ struct `RFC9111.Cache.Storage.Fields Tests` {
     }
 
     @Test
+    func `Vary compares every value of a repeated field in order`() {
+        func headers(_ values: [String]) -> HTTP.Message.Headers {
+            HTTP.Message.Headers(
+                values.flatMap { value in
+                    [
+                        HTTP.Field(name: .etag, value: .init(unchecked: value)),
+                        HTTP.Field(name: .acceptEncoding, value: .init(unchecked: value)),
+                    ]
+                }
+            )
+        }
+        func matches(_ stored: [String], _ current: [String]) -> Bool {
+            RFC9111.Cache.Storage.Fields.matchesVary(
+                HTTP.Negotiation.Vary(fieldNames: ["Accept-Encoding"]),
+                stored: headers(stored),
+                current: headers(current)
+            )
+        }
+
+        #expect(matches(["gzip", "br"], ["gzip", "br"]))
+        #expect(!matches(["gzip", "br"], ["br", "gzip"]))
+        #expect(!matches(["gzip", "br"], ["gzip"]))
+        #expect(!matches(["gzip"], ["gzip", "br"]))
+        #expect(!matches([], ["gzip"]))
+        #expect(matches([], []))
+    }
+
+    @Test
     func `Vary on all aspects never matches`() {
         #expect(
             !RFC9111.Cache.Storage.Fields.matchesVary(HTTP.Negotiation.Vary.all, stored: [], current: [])

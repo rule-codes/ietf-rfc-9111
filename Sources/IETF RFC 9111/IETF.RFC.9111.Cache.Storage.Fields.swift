@@ -47,9 +47,6 @@ extension IETF.RFC.`9111`.Cache.Storage.Fields {
             return false
         }
 
-        let storedByName = Dictionary(grouping: stored, by: \.name)
-        let currentByName = Dictionary(grouping: current, by: \.name)
-
         for fieldName in vary.fieldNames {
             let name: IETF.RFC.`9110`.Field.Name
             do throws(IETF.RFC.`9110`.Field.Name.Error) {
@@ -58,14 +55,28 @@ extension IETF.RFC.`9111`.Cache.Storage.Fields {
                 return false
             }
 
-            let storedValues = (storedByName[name] ?? []).map(\.value)
-            let currentValues = (currentByName[name] ?? []).map(\.value)
-            if !storedValues.elementsEqual(currentValues) {
+            if !haveEqualValues(of: name, stored, current) {
                 return false
             }
         }
 
         return true
+    }
+
+    private static func haveEqualValues(
+        of name: IETF.RFC.`9110`.Field.Name,
+        _ stored: IETF.RFC.`9110`.Message.Headers,
+        _ current: IETF.RFC.`9110`.Message.Headers
+    ) -> Bool {
+        var position = current.startIndex
+
+        for field in stored where field.name == name {
+            while position < current.endIndex, current[position].name != name { position += 1 }
+            guard position < current.endIndex, current[position].value == field.value else { return false }
+            position += 1
+        }
+
+        return !current[position...].contains { $0.name == name }
     }
 
     public static func updateHeaders(
