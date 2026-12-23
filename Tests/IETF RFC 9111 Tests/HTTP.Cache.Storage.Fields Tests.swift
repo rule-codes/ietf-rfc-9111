@@ -110,7 +110,7 @@ struct `RFC9111.Cache.Storage.Fields Tests` {
             with: notModified
         )
 
-        #expect(updated[.etag].map(\.rawValue) == ["\"def\""])
+        #expect(updated[.etag].map(\.text) == ["\"def\""])
         #expect(updated.count == 2)
     }
 
@@ -127,6 +127,6 @@ struct `RFC9111.Cache.Storage.Fields Tests` {
             to: RFC9111.Cache.Age(seconds: 42)
         )
 
-        #expect(updated[.age].map(\.rawValue) == ["42"])
+        #expect(updated[.age].map(\.text) == ["42"])
     }
 }

@@ -15,7 +15,7 @@ struct `RFC9111.Cache.Validation Tests` {
 
         let request = RFC9111.Cache.Validation.request(for: stored, from: original)
 
-        #expect(request.headers[.ifNoneMatch].map(\.rawValue) == ["\"abc\""])
+        #expect(request.headers[.ifNoneMatch].map(\.text) == ["\"abc\""])
         #expect(request.headers[.ifModifiedSince].isEmpty)
     }
 
@@ -35,7 +35,7 @@ struct `RFC9111.Cache.Validation Tests` {
         let request = RFC9111.Cache.Validation.request(for: stored, from: original)
 
         #expect(
-            request.headers[.ifModifiedSince].map(\.rawValue)
+            request.headers[.ifModifiedSince].map(\.text)
                 == ["Sun, 06 Nov 1994 08:49:37 GMT"]
         )
     }
@@ -60,7 +60,7 @@ struct `RFC9111.Cache.Validation Tests` {
         }
 
         #expect(updated.content == "cached")
-        #expect(updated.headers[.etag].map(\.rawValue) == ["\"def\""])
+        #expect(updated.headers[.etag].map(\.text) == ["\"def\""])
         #expect(outcome.canUseStoredResponse)
     }
 
