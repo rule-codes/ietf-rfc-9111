@@ -10,4 +10,6 @@
             case overflow(String)
         }
     }
+
+    extension IETF.RFC.`9111`.Cache.Age.Error: Swift.Hashable {}
 #endif

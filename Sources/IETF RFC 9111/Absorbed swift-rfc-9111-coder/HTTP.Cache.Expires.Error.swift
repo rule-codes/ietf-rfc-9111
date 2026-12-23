@@ -10,4 +10,6 @@
             case invalidDate(String)
         }
     }
+
+    extension IETF.RFC.`9111`.Cache.Expires.Error: Swift.Hashable {}
 #endif
