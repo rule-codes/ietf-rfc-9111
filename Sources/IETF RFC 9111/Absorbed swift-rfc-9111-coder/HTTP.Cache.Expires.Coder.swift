@@ -3,8 +3,8 @@
     public import Coder
     public import Cursor
     import Parser
-    import IETF_RFC_5322
-    public import IETF_RFC_9110
+    public import IETF_RFC_5322
+    import IETF_RFC_9110
     import Serializer
 
     extension IETF.RFC.`9111`.Cache.Expires {
@@ -15,10 +15,14 @@
             Buffer: RangeReplaceableCollection<Byte>
         >: Coding {
 
-            public init() {}
+            public let now: IETF.RFC.`5322`.DateTime
+
+            public init(now: IETF.RFC.`5322`.DateTime) {
+                self.now = now
+            }
         }
 
-        public static var coder: Coder<ArraySlice<Byte>, [Byte]> { .init() }
+        public static func coder(now: IETF.RFC.`5322`.DateTime) -> Coder<ArraySlice<Byte>, [Byte]> { .init(now: now) }
     }
 
     extension IETF.RFC.`9111`.Cache.Expires.Coder {
@@ -36,7 +40,7 @@
                 throw .empty
             }
 
-            guard let date = IETF.RFC.`9110`.Field.Value(unchecked: text).dateTime else {
+            guard let date = IETF.RFC.`9110`.Field.Value(unchecked: text).dateTime(now: now) else {
                 throw .invalidDate(text)
             }
 

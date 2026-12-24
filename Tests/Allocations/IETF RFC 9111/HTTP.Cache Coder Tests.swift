@@ -81,15 +81,15 @@
         }
 
         @Test
-        func `IETF.RFC.9110.Cache.Expires.Coder.init() makes a coder`() {
-            Self.record("IETF.RFC.`9111`.Cache.Expires.Coder.init()", expected: 0) {
-                Benchmark.consume(IETF.RFC.`9111`.Cache.Expires.Coder<ArraySlice<Byte>, [Byte]>())
+        func `IETF.RFC.9110.Cache.Expires.Coder.init(now:) makes a coder`() {
+            Self.record("IETF.RFC.`9111`.Cache.Expires.Coder.init(now:)", expected: 0) {
+                Benchmark.consume(IETF.RFC.`9111`.Cache.Expires.Coder<ArraySlice<Byte>, [Byte]>(now: Self.expiresDate.date))
             }
         }
 
         @Test
-        func `IETF.RFC.9110.Cache.Expires.coder makes a coder`() {
-            Self.record("IETF.RFC.`9111`.Cache.Expires.coder", expected: 0) { Benchmark.consume(IETF.RFC.`9111`.Cache.Expires.coder) }
+        func `IETF.RFC.9110.Cache.Expires.coder(now:) makes a coder`() {
+            Self.record("IETF.RFC.`9111`.Cache.Expires.coder(now:)", expected: 0) { Benchmark.consume(IETF.RFC.`9111`.Cache.Expires.coder(now: Self.expiresDate.date)) }
         }
 
         @Test
@@ -97,7 +97,7 @@
             // CEILING: IETF RFC 5322's DateTime(ascii:) and Calendar.Gregorian.Moment of rule-codes/calendar.
             Self.record("IETF.RFC.`9111`.Cache.Expires.Coder.parse(_:)", expected: 298) {
                 var input = Self.expiresText[...]
-                do throws(IETF.RFC.`9111`.Cache.Expires.Error) { Benchmark.consume(try IETF.RFC.`9111`.Cache.Expires.coder.parse(&input)) } catch {}
+                do throws(IETF.RFC.`9111`.Cache.Expires.Error) { Benchmark.consume(try IETF.RFC.`9111`.Cache.Expires.coder(now: Self.expiresDate.date).parse(&input)) } catch {}
             }
         }
 
@@ -106,7 +106,7 @@
             // CEILING: IETF RFC 5322's DateTime description reads its calendar fields from rule-codes/calendar.
             Self.record("IETF.RFC.`9111`.Cache.Expires.Coder.serialize(_:into:)", expected: 516) {
                 var buffer: [Byte] = []
-                do throws(IETF.RFC.`9111`.Cache.Expires.Error) { try IETF.RFC.`9111`.Cache.Expires.coder.serialize(Self.expiresDate, into: &buffer) } catch {}
+                do throws(IETF.RFC.`9111`.Cache.Expires.Error) { try IETF.RFC.`9111`.Cache.Expires.coder(now: Self.expiresDate.date).serialize(Self.expiresDate, into: &buffer) } catch {}
                 Benchmark.consume(buffer)
             }
         }

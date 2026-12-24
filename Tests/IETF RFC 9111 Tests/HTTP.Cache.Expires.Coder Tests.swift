@@ -10,16 +10,25 @@
     @Suite
     struct `RFC9111.Cache.Expires.Coder Tests` {
 
+        static let now = IETF.RFC.`5322`.DateTime(secondsSinceEpoch: 1_798_000_000)
+
         @Test
         func `An expiration round-trips through IMF-fixdate`() throws {
             let expires = RFC9111.Cache.Expires(date: IETF.RFC.`5322`.DateTime(secondsSinceEpoch: 784_111_777))
 
             var bytes: [Byte] = []
-            try RFC9111.Cache.Expires.coder.serialize(expires, into: &bytes)
+            try RFC9111.Cache.Expires.coder(now: Self.now).serialize(expires, into: &bytes)
             #expect(String(decoding: bytes, as: UTF8.self) == "Sun, 06 Nov 1994 08:49:37 GMT")
 
             var input = bytes[...]
-            #expect(try RFC9111.Cache.Expires.coder.parse(&input) == expires)
+            #expect(try RFC9111.Cache.Expires.coder(now: Self.now).parse(&input) == expires)
+        }
+
+        @Test
+        func `An RFC 850 date is read against the moment given`() throws {
+            var input = [Byte](utf8: "Sunday, 06-Nov-94 08:49:37 GMT")[...]
+
+            #expect(try RFC9111.Cache.Expires.coder(now: Self.now).parse(&input).date.secondsSinceEpoch == 784_111_777)
         }
 
         @Test
@@ -27,7 +36,7 @@
             var input = [Byte](utf8: "2024-11-16")[...]
 
             #expect(throws: RFC9111.Cache.Expires.Error.invalidDate("2024-11-16")) {
-                try RFC9111.Cache.Expires.coder.parse(&input)
+                try RFC9111.Cache.Expires.coder(now: Self.now).parse(&input)
             }
         }
 
@@ -36,7 +45,7 @@
             var input = [Byte](utf8: "")[...]
 
             #expect(throws: RFC9111.Cache.Expires.Error.empty) {
-                try RFC9111.Cache.Expires.coder.parse(&input)
+                try RFC9111.Cache.Expires.coder(now: Self.now).parse(&input)
             }
         }
     }
