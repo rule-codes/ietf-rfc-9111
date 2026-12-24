@@ -1,29 +1,15 @@
 #if Coder
     import Byte
     import Cursor
+    import IETF_RFC_5322
 
     enum Scanning {
     }
 
     extension Scanning {
 
-        static func take<Input: Cursor.`Protocol`<Byte, Never>>(
-            _ input: inout Input,
-            while predicate: (Byte) -> Bool
-        ) -> [Byte] {
-            var bytes: [Byte] = []
-            while true {
-                let mark = input.checkpoint
-                guard let byte = input.next(), predicate(byte) else {
-                    input.seek(to: mark)
-                    return bytes
-                }
-                bytes.append(byte)
-            }
-        }
-
         static func line<Input: Cursor.`Protocol`<Byte, Never>>(_ input: inout Input) -> [Byte] {
-            take(&input) { $0.bitPattern != 0x0D && $0.bitPattern != 0x0A }
+            IETF.RFC.`5322`.Scan.run(&input) { $0.bitPattern != 0x0D && $0.bitPattern != 0x0A }
         }
 
         static func text(_ bytes: [Byte]) -> String {

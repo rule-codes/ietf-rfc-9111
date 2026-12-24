@@ -23,7 +23,11 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/rule-codes/ietf-rfc", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
-        .package(url: "https://github.com/rule-codes/ietf-rfc-5322", branch: "main"),
+        .package(
+            url: "https://github.com/rule-codes/ietf-rfc-5322",
+            branch: "main",
+            traits: [.trait(name: "Coder", condition: .when(traits: ["Coder"]))]
+        ),
         .package(
             url: "https://github.com/rule-codes/ietf-rfc-9110",
             branch: "main",
