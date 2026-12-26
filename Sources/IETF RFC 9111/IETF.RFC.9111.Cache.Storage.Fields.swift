@@ -3,7 +3,7 @@ public import IETF_RFC_9110
 
 extension IETF.RFC.`9111`.Cache.Storage {
 
-    @frozen public enum Fields {}
+    public enum Fields {}
 }
 
 extension IETF.RFC.`9111`.Cache.Storage.Fields {

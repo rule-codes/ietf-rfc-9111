@@ -2,7 +2,7 @@ public import IETF_RFC_9110
 
 extension IETF.RFC.`9111`.Cache {
 
-    @frozen public enum ReuseConditions {}
+    public enum ReuseConditions {}
 }
 
 extension IETF.RFC.`9111`.Cache.ReuseConditions {

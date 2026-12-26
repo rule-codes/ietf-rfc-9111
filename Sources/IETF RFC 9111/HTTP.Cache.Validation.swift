@@ -2,7 +2,7 @@ public import IETF_RFC_9110
 
 extension IETF.RFC.`9111`.Cache {
 
-    @frozen public enum Validation {}
+    public enum Validation {}
 }
 
 extension IETF.RFC.`9111`.Cache.Validation {
