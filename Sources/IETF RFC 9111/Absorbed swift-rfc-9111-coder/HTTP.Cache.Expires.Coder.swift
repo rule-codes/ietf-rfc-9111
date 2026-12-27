@@ -6,6 +6,7 @@
     public import IETF_RFC_5322
     import IETF_RFC_9110
     import Serializer
+    import Standard_Library_Extensions
 
     extension IETF.RFC.`9111`.Cache.Expires {
 
@@ -34,7 +35,7 @@
         public borrowing func parse(
             _ input: inout Input
         ) throws(Failure) -> IETF.RFC.`9111`.Cache.Expires {
-            let text = Scanning.trimmed(Scanning.text(Scanning.line(&input)))
+            let text = String(Scanning.text(Scanning.line(&input)).trimming([" ", "\t"]))
 
             guard !text.isEmpty else {
                 throw .empty

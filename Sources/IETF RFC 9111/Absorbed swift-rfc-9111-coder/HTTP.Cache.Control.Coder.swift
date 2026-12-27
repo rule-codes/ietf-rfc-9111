@@ -5,6 +5,7 @@
     import Parser
     public import IETF_RFC_9110
     import Serializer
+    import Standard_Library_Extensions
 
     extension IETF.RFC.`9111`.Cache.Control {
 
@@ -88,7 +89,7 @@
                     if let value {
                         self.private = .some(
                             value.split(separator: ",").map {
-                                Scanning.trimmed(String($0))
+                                String($0.trimming([" ", "\t"]))
                             }
                         )
                     } else {

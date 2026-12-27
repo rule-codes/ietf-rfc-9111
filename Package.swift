@@ -78,6 +78,7 @@ let package = Package(
                 .trait(name: "Repetition", condition: .when(traits: ["Coder"])),
             ]
         ),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .target(
@@ -93,6 +94,11 @@ let package = Package(
                 .product(name: "Cursor", package: "cursor", condition: .when(traits: ["Coder"])),
                 .product(name: "Parser", package: "parser", condition: .when(traits: ["Coder"])),
                 .product(name: "Serializer", package: "serializer", condition: .when(traits: ["Coder"])),
+                .product(
+                    name: "Standard Library Extensions",
+                    package: "standard-library-extensions",
+                    condition: .when(traits: ["Coder"])
+                ),
             ]
         ),
         .testTarget(
