@@ -130,4 +130,15 @@ struct `RFC9111.Cache.Invalidation Tests` {
             )
         }
     }
+
+    @Test
+    func `Port 80 is not assumed for a scheme that has no default port`() throws {
+        let target = HTTP.Target.resource(try IETF.RFC.`3986`.URI("foo://example.com/a"))
+        let location = try IETF.RFC.`3986`.URI("foo://example.com:80/b")
+
+        #expect(
+            RFC9111.Cache.Invalidation.targets(method: .post, status: 201, target: target, location: location)
+                == [.requestTarget(target)]
+        )
+    }
 }

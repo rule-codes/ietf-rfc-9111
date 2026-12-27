@@ -70,11 +70,7 @@ extension IETF.RFC.`9111`.Cache.Invalidation {
     private static func port(
         _ port: IETF.RFC.`3986`.URI.Port?,
         for scheme: IETF.RFC.`3986`.URI.Scheme?
-    ) -> UInt16 {
-        if let port {
-            return port.value
-        }
-
-        return scheme?.defaultPort?.value ?? 80
+    ) -> UInt16? {
+        port?.value ?? scheme?.defaultPort?.value
     }
 }
