@@ -192,4 +192,17 @@ struct `RFC9111.Cache.Storage.Eligibility Tests` {
             )
         }
     }
+
+    @Test
+    func `max-age alone makes a status storable that is not heuristically cacheable`() {
+        func result(_ control: RFC9111.Cache.Control) -> RFC9111.Cache.Storage.Eligibility.Result {
+            RFC9111.Cache.Storage.Eligibility.isStorable(method: .get, status: 418, control: control)
+        }
+        var control = RFC9111.Cache.Control()
+
+        #expect(result(control) == .ineligible(reason: .noCacheabilityIndicator))
+        control.maxAge = 60
+        #expect(result(control) == .eligible)
+        #expect(result(control).isEligible)
+    }
 }

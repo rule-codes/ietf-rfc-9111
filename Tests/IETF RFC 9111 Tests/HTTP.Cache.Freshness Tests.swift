@@ -187,6 +187,20 @@ struct `RFC9111.Cache.Freshness Tests` {
     }
 
     @Test
+    func `Directives without a max-age leave the lifetime to Expires`() {
+        var control = RFC9111.Cache.Control()
+        control.isPublic = true
+
+        #expect(
+            RFC9111.Cache.Freshness.lifetime(
+                control: control,
+                expires: RFC9111.Cache.Expires(date: Self.date(120)),
+                date: Self.date
+            ) == 120
+        )
+    }
+
+    @Test
     func `An Expires before the date gives no lifetime`() {
         let expires = RFC9111.Cache.Expires(date: Self.date(-1))
 
