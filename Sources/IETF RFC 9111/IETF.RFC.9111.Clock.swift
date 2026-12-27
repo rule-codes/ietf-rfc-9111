@@ -17,6 +17,6 @@ extension IETF.RFC.`9111`.Clock {
         _ date: IETF.RFC.`5322`.DateTime,
         plus interval: Double
     ) -> IETF.RFC.`5322`.DateTime {
-        IETF.RFC.`5322`.DateTime(secondsSinceEpoch: date.secondsSinceEpoch + Int(interval))
+        IETF.RFC.`5322`.DateTime(secondsSinceEpoch: date.secondsSinceEpoch + Int64(interval))
     }
 }
