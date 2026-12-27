@@ -125,7 +125,7 @@ extension IETF.RFC.`9111`.Cache.Freshness {
         responseTime: IETF.RFC.`5322`.DateTime,
         cache: IETF.RFC.`9111`.Cache.Kind = .private,
         heuristics: Heuristics = .forbidden
-    ) -> IETF.RFC.`5322`.DateTime? {
+    ) throws(IETF.RFC.`5322`.DateTime.Error) -> IETF.RFC.`5322`.DateTime? {
 
         let freshnessLifetime = Self.lifetime(
             control: control,
@@ -140,6 +140,6 @@ extension IETF.RFC.`9111`.Cache.Freshness {
             return nil
         }
 
-        return IETF.RFC.`9111`.Clock.date(responseTime, plus: freshnessLifetime)
+        return try IETF.RFC.`9111`.Clock.date(responseTime, plus: freshnessLifetime)
     }
 }

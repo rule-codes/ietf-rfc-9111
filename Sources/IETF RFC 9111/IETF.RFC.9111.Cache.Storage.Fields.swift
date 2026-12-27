@@ -68,15 +68,23 @@ extension IETF.RFC.`9111`.Cache.Storage.Fields {
         _ stored: IETF.RFC.`9110`.Message.Headers,
         _ current: IETF.RFC.`9110`.Message.Headers
     ) -> Bool {
-        var position = current.startIndex
+        var remaining = current.makeIterator()
 
         for field in stored where field.name == name {
-            while position < current.endIndex, current[position].name != name { position += 1 }
-            guard position < current.endIndex, current[position].value == field.value else { return false }
-            position += 1
+            guard next(name, in: &remaining)?.value == field.value else { return false }
         }
 
-        return !current[position...].contains { $0.name == name }
+        return next(name, in: &remaining) == nil
+    }
+
+    private static func next(
+        _ name: IETF.RFC.`9110`.Field.Name,
+        in fields: inout IETF.RFC.`9110`.Message.Headers.Iterator
+    ) -> IETF.RFC.`9110`.Field? {
+        while let field = fields.next() {
+            if field.name == name { return field }
+        }
+        return nil
     }
 
     public static func updateHeaders(

@@ -104,17 +104,19 @@
         func `IETF.RFC.9110.Cache.Freshness.staleDate adds the lifetime`() {
             // CEILING: secondsSinceEpoch reads and a new Moment of rule-codes/calendar.
             Self.record("IETF.RFC.`9111`.Cache.Freshness.staleDate(control:expires:date:lastModified:responseTime:cache:heuristics:)", expected: 460) {
-                Benchmark.consume(
-                    IETF.RFC.`9111`.Cache.Freshness.staleDate(
-                        control: nil,
-                        expires: Self.freshExpires,
-                        date: Self.freshDate,
-                        lastModified: nil,
-                        responseTime: Self.freshDate,
-                        cache: .private,
-                        heuristics: .forbidden
+                do throws(IETF.RFC.`5322`.DateTime.Error) {
+                    Benchmark.consume(
+                        try IETF.RFC.`9111`.Cache.Freshness.staleDate(
+                            control: nil,
+                            expires: Self.freshExpires,
+                            date: Self.freshDate,
+                            lastModified: nil,
+                            responseTime: Self.freshDate,
+                            cache: .private,
+                            heuristics: .forbidden
+                        )
                     )
-                )
+                } catch {}
             }
         }
     }

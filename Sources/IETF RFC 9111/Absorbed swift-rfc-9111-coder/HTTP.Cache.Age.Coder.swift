@@ -57,13 +57,7 @@
             _ output: IETF.RFC.`9111`.Cache.Age,
             into buffer: inout Buffer
         ) throws(Failure) {
-            let seconds = UInt(output.seconds)
-            var divisor: UInt = 1
-            while seconds / divisor >= 10 { divisor *= 10 }
-            while divisor > 0 {
-                buffer.append(Byte(bitPattern: UInt8(truncatingIfNeeded: seconds / divisor % 10) + 0x30))
-                divisor /= 10
-            }
+            buffer.append(contentsOf: String(UInt(output.seconds)).utf8.lazy.map { Byte(bitPattern: $0) })
         }
     }
 #endif

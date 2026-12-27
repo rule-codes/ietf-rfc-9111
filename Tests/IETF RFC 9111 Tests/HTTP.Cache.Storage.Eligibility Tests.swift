@@ -134,4 +134,62 @@ struct `RFC9111.Cache.Storage.Eligibility Tests` {
                 == .eligible
         )
     }
+
+    @Test
+    func `An interim response is not storable`() {
+        #expect(
+            RFC9111.Cache.Storage.Eligibility.isStorable(method: .get, status: 100, control: nil)
+                == .ineligible(reason: .statusNotFinal(100))
+        )
+    }
+
+    @Test
+    func `public permits sharing, and a directive without permission does not`() {
+        var control = RFC9111.Cache.Control()
+        control.maxAge = 60
+        func result() -> RFC9111.Cache.Storage.Eligibility.Result {
+            RFC9111.Cache.Storage.Eligibility.isStorable(
+                method: .get,
+                status: 200,
+                control: control,
+                authorization: .present
+            )
+        }
+
+        #expect(result() == .ineligible(reason: .authorizedRequestWithoutSharingPermission))
+        control.isPublic = true
+        #expect(result() == .eligible)
+    }
+
+    @Test
+    func `A private cache stores the response to an authorized request`() {
+        #expect(
+            RFC9111.Cache.Storage.Eligibility.isStorable(
+                method: .get,
+                status: 200,
+                control: nil,
+                authorization: .present,
+                cache: .private
+            ) == .eligible
+        )
+    }
+
+    @Test
+    func `public and private each make a status storable that is not heuristically cacheable`() {
+        var open = RFC9111.Cache.Control()
+        open.isPublic = true
+        var closed = RFC9111.Cache.Control()
+        closed.private = .some(nil)
+
+        for control in [open, closed] {
+            #expect(
+                RFC9111.Cache.Storage.Eligibility.isStorable(
+                    method: .get,
+                    status: 418,
+                    control: control,
+                    cache: .private
+                ) == .eligible
+            )
+        }
+    }
 }

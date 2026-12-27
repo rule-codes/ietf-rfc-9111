@@ -22,6 +22,7 @@ struct `RFC9111.Cache.Age Tests` {
     @Test
     func `Ages order by seconds`() {
         #expect(RFC9111.Cache.Age(seconds: 100) < RFC9111.Cache.Age(seconds: 200))
+        #expect(!(RFC9111.Cache.Age(seconds: 100) < RFC9111.Cache.Age(seconds: 100)))
     }
 
     @Test

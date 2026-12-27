@@ -129,4 +129,16 @@ struct `RFC9111.Cache.Storage.Fields Tests` {
 
         #expect(updated[.age].map(\.text) == ["42"])
     }
+
+    @Test
+    func `A Vary that names no valid field never matches`() {
+        let vary = HTTP.Negotiation.Vary(fieldNames: ["not a name"])
+
+        #expect(!RFC9111.Cache.Storage.Fields.matchesVary(vary, stored: [], current: []))
+    }
+
+    @Test
+    func `Without an Age field nothing is recalculated`() {
+        #expect(!RFC9111.Cache.Storage.Fields.shouldRecalculateAge(in: []))
+    }
 }

@@ -193,4 +193,56 @@ struct `RFC9111.Cache.Validation Tests` {
             ) == .serverError(canServeStale: false)
         )
     }
+
+    @Test
+    func `New validators take the place of those of the request`() {
+        let stored = HTTP.Message.Response<String>(
+            status: 200,
+            headers: [
+                HTTP.Field(name: .etag, value: .init(unchecked: "\"new\"")),
+                HTTP.Field(name: .lastModified, value: .init(unchecked: "Sun, 06 Nov 1994 08:49:37 GMT")),
+            ]
+        )
+        let original = HTTP.Message.Request<String>(
+            method: .get,
+            target: .asterisk,
+            headers: [HTTP.Field(name: .ifNoneMatch, value: .init(unchecked: "\"old\""))]
+        )
+
+        let request = RFC9111.Cache.Validation.request(for: stored, from: original)
+
+        #expect(request.headers[.ifNoneMatch].map(\.text) == ["\"new\""])
+        #expect(request.headers[.ifModifiedSince].isEmpty)
+    }
+
+    @Test
+    func `A newer Last-Modified takes the place of the date of the request`() {
+        let stored = HTTP.Message.Response<String>(
+            status: 200,
+            headers: [HTTP.Field(name: .lastModified, value: .init(unchecked: "Sun, 06 Nov 1994 08:49:37 GMT"))]
+        )
+        let original = HTTP.Message.Request<String>(
+            method: .get,
+            target: .asterisk,
+            headers: [HTTP.Field(name: .ifModifiedSince, value: .init(unchecked: "Sat, 05 Nov 1994 08:49:37 GMT"))]
+        )
+
+        let request = RFC9111.Cache.Validation.request(for: stored, from: original)
+
+        #expect(request.headers[.ifModifiedSince].map(\.text) == ["Sun, 06 Nov 1994 08:49:37 GMT"])
+    }
+
+    @Test
+    func `Without a restriction a shared cache may serve stale on a server error`() {
+        let stored = HTTP.Message.Response<String>(status: 200, content: "old")
+
+        #expect(
+            RFC9111.Cache.Validation.outcome(
+                of: HTTP.Message.Response<String>(status: 500),
+                storedResponse: stored,
+                storedControl: RFC9111.Cache.Control(),
+                cache: .shared
+            ) == .serverError(canServeStale: true)
+        )
+    }
 }

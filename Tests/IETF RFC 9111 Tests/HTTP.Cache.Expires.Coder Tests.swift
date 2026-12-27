@@ -48,5 +48,13 @@
                 try RFC9111.Cache.Expires.coder(now: Self.now).parse(&input)
             }
         }
+
+        @Test
+        func `Blanks around the date are passed over, and the line ends the value`() throws {
+            var input = [Byte](utf8: " \t Sun, 06 Nov 1994 08:49:37 GMT\t \r\nAge: 1")[...]
+
+            #expect(try RFC9111.Cache.Expires.coder(now: Self.now).parse(&input).date.secondsSinceEpoch == 784_111_777)
+            #expect(input.first?.bitPattern == 0x0D)
+        }
     }
 #endif

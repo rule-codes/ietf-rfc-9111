@@ -35,4 +35,23 @@ struct `RFC9111.Cache.Expires Tests` {
 
         #expect(earlier < later)
     }
+
+    @Test
+    func `An expiration at this very moment has not passed`() {
+        let now = IETF.RFC.`5322`.DateTime(secondsSinceEpoch: 1_445_412_480)
+        let expires = RFC9111.Cache.Expires(date: now)
+
+        #expect(!expires.isExpired(at: now))
+        #expect(expires.timeRemaining(from: now) == 0)
+        #expect(!(expires < expires))
+    }
+
+    @Test
+    func `The time remaining between the furthest dates is not cut off`() {
+        let first = IETF.RFC.`5322`.DateTime(secondsSinceEpoch: .min)
+        let last = IETF.RFC.`5322`.DateTime(secondsSinceEpoch: .max)
+
+        #expect(RFC9111.Cache.Expires(date: last).timeRemaining(from: first) == 0x1p64)
+        #expect(RFC9111.Cache.Expires(date: first).timeRemaining(from: last) == -0x1p64)
+    }
 }
